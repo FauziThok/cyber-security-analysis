@@ -20,8 +20,8 @@ The project directory is organized as follows:
   | `reports/` | Subdirectory | Contains the R Markdown file used to create the final analysis report. |
   | `src/` | Subdirectory | Contains R scripts for data analysis and modeling. |
   | **`README.md`** | File | The main documentation file. |
-  | **`project.Rproj`** | File | The RStudio project file. |
-  | **`cyber-security-analysis.lock`** | File | Records the exact versions of every R package and dependencies used. |
+  | **`cyber-security-analysis.Rproj`** | File | The RStudio project file. |
+  | **`renv.lock`** | File | Records the exact versions of every R package and dependencies used. |
   | **`GitLog.txt`** | File | Contains the local Git repository history (generated via `git log`). |
 
 ---
