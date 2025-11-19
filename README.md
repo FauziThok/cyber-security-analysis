@@ -1,52 +1,34 @@
----
 # Cyber Security Analysis
 
-This project is built using the **`ProjectTemplate`** R package structure to ensure a consistent, reproducible, and easy-to-navigate environment for data analysis. The primary goal of this project is to investigate aspects of the FutureLearn data that you feel would be of interest to
-a provider of the course.
+This project investigates aspects of learner engagement and progression within the "Cyber Security: Safety at Home, Online, and in Life" MOOC developed by Newcastle University and provided by FutureLearn. The analysis uses best practices, including the CRISP-DM framework, to derive insights for the course provider.
 
 ---
 
 ## Project Directory Structure
 
-    ├── cyber-security-analysis/  <-- The main folder containing the entire project.
-    └── README.md     <-- This file: overview and setup instructions. 
-    └── project.Rproj <-- RStudio project file.
-    └── renv.lock     <-- The status of this project library is recorded in this file.
-    └── GitLog.txt    <-- the contents of local Git repository for this project.
-    │
-    └── data/         <-- Stores raw data 
-    └── cache/        <-- RData files for fast reloading. 
-    └── lib/          <-- Utility R scripts sourced first. 
-    └── munge/        <-- Contains R scripts for data cleaning, manipulation, and transformation (Munging).
-      ── 01-A.R       <-- Preprocessing scripts.
-    │
-    └── src/          <-- Core modeling and analysis scripts. 
-      ── 01-A.R       <-- Statistical analysis scripts.
-    │
-    └── reports/      <-- containing the .Rmd file used to create the analysis report.
-      ── reports.Rmd  <-- Rmarkdown for reports.
-  
-  or
+The project directory is organized as follows:
   
   | Directory/File | Type | Description |
   | :--- | :--- | :--- |
-  | `cyber-security-analysis/` | Directory | The **main project folder**. |
-  | **`README.md`** | File | The **main documentation file** (knit from this Rmd). |
-  | **`project.Rproj`** | File | The **RStudio project file**. |
-  | **`renv.lock`** | File | Records the **exact package versions** needed for reproducibility (`renv` status). |
-  | **`GitLog.txt`** | File | Contains the **local Git repository history** for tracking changes. |
-  | `data/` | Directory | Stores **raw data** files (loaded automatically by `ProjectTemplate`). |
-  | `cache/` | Directory | Used for storing **RData files** (intermediate objects) for fast reloading. |
-  | `lib/` | Directory | Holds **utility R scripts** (custom functions) that are sourced first. |
-  | `munge/` | Directory | Contains R scripts for **data cleaning, manipulation, and transformation**. |
-  | `src/` | Directory | Location for **core modeling and analysis scripts**. |
-  | `reports/` | Directory | Contains the R Markdown file used to create the final analysis report. |
+  | **`cyber-security-analysis/`** | Main Directory | The main project folder. |
+  | `cache/` | Subdirectory | Stores RData files for fast reloading. |
+  | `config/` | Subdirectory | Contains configuration files for the project. |
+  | `data/` | Subdirectory | Stores raw data files. |
+  | `graphs/` | Subdirectory | Stores generated plots and visualizations. |
+  | `munge/` | Subdirectory | Contains R scripts for data cleaning, manipulation, and transformation (Munging). |
+  | `renv/` | Subdirectory | Contains files related to the `renv` package for managing R package versions. |
+  | `reports/` | Subdirectory | Contains the R Markdown file used to create the final analysis report. |
+  | `src/` | Subdirectory | Contains R scripts for data analysis and modeling. |
+  | **`README.md`** | File | The main documentation file. |
+  | **`project.Rproj`** | File | The RStudio project file. |
+  | **`cyber-security-analysis.lock`** | File | Records the exact versions of every R package and dependencies used. |
+  | **`GitLog.txt`** | File | Contains the local Git repository history (generated via `git log`). |
 
 ---
 
-## Project Setup Instructions
+## Project Setup
 
-### Prerequisites
+### 1. Prerequisites
 
 You need **R** and the **`ProjectTemplate`** package installed.
 
@@ -57,48 +39,68 @@ You need **R** and the **`ProjectTemplate`** package installed.
     install.packages("ProjectTemplate")
     ```
 
-### Setting Up the Environment
+### 2. Setting Up the Environment
 
-1.  **Clone the Repository:**
+1.  **Clone the Repository**
 
     ```bash
-    git clone [https://github.com/FauziThok/cyber-security-analysis.git](https://github.com/FauziThok/cyber-security-analysis.git)
+    git clone "https://github.com/FauziThok/cyber-security-analysis.git"
+    ```
+    or extract the provided ZIP file to your desired location.
+
+2. **Navigate to the Project Directory**
+
+    ```bash
     cd cyber-security-analysis
     ```
-2.  **Load the Project:** Open R or RStudio and run the following command to load the project, which automatically loads and preprocesses data and source files.
+    
+3. **Restore the Project Library**
+
+    Open RStudio (by clicking the .Rproj file) and run this command to install the required package versions from the renv.lock file:
 
     ```R
-    # Ensure you are in the cyber-security-analysis directory
-    ProjectTemplate::load.project()
+    renv::restore()
+    ```
+
+4.  **Load the Library and Project** 
+
+    Open R or RStudio and run the following command to load the library and project, which automatically loads cached data and configurations:
+
+    ```R
+    # load the library and project
+    library(ProjectTemplate)
+    load.project()
     ```
 
     **Note:** The `load.project()` function will automatically load data from `data/`, restore cached objects from `cache/`, and import libraries specified in the `config/` directory.
 
 ---
 
-## Project Execution Instructions
+## Project Execution 
 
-The project's main analyses are located in the **`src/`** directory.
+The analysis is executed in two main stages: running the analysis scripts and generating the final report.
 
-### Running the Analysis
+### 1. Running the Analysis
 
 To reproduce the full analysis, you should execute the scripts in the `src/` directory.
 
-1.  **Open R/RStudio.**
-2.  **Load the project** (if not already done):
+```R
+# Run the exploratory data analysis script
+source("src/eda.R")
+```
+    
+This will execute all necessary data processing, analysis, and visualization steps, saving outputs to the appropriate directories (`graphs/` and `cache/`).
 
-    ```R
-    ProjectTemplate::load.project()
-    ```
-3.  **Run the main analysis script(s):**
+### 2. Generating the report
+To generate the final report, knit the R Markdown file located in the `reports/` directory:
 
-    ```R
-    source("src/01_eda.R")
-    ```
+  1. Open `reports/cyber_security_analysis_report.Rmd` in RStudio.
+  
+  2. Click the "Knit" button to generate the final analysis report in HTML or PDF format.
 
-### Key Scripts and Outputs
+### 3. Key Scripts and Outputs
 
-| Script Location | Description | Expected Output Location |
+| Script Location | Description | Output Location |
 | :--- | :--- | :--- |
 | `munge/01-A.R` | Cleans and pre-processes the raw data. | Saved to `cache/` (e.g., `clean_data.RData`) |
 | `src/eda.R` | Generates summary statistics and initial plots. | Saved to `graphs/` |
