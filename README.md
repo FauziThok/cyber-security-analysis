@@ -1,8 +1,4 @@
 ---
-output:
-  html_document: default
----
-
 # Cyber Security Analysis
 
 This project is built using the **`ProjectTemplate`** R package structure to ensure a consistent, reproducible, and easy-to-navigate environment for data analysis. The primary goal of this project is to investigate aspects of the FutureLearn data that you feel would be of interest to
