@@ -77,7 +77,9 @@ df_enrolments_selected = select(df_enrolments_master,
                                 detected_country, 
                                 gender, 
                                 age_range, 
-                                highest_education_level)
+                                highest_education_level,
+                                employment_status,
+                                employment_area)
 
 # Clean and mutate columns
 df_enrolments_clean = mutate(df_enrolments_selected,
@@ -92,6 +94,8 @@ df_enrolments_clean = mutate(df_enrolments_selected,
   gender                  = replace_na(as.character(gender), "Unknown"),
   age_range               = replace_na(as.character(age_range), "Unknown"),
   highest_education_level = replace_na(as.character(highest_education_level), "Unknown"),
+  employment_status       = replace_na(as.character(employment_status), "Unknown"),
+  employment_area         = replace_na(as.character(employment_area), "Unknown"),
   detected_country        = case_when(is.na(detected_country) ~ "Unknown",
                                       as.character(detected_country) == "--" ~ "Unknown",
                                       TRUE ~ as.character(detected_country))
