@@ -1,3 +1,19 @@
+#-------------------------------------------------------------------------------
+#
+# Script name: 01-Preprocessing.R
+#
+# Purpose of script: 
+# Combine and preprocess enrolment, step activity, and question response data
+# across multiple courses to create a unified dataset for analysis.
+#
+# Author: Fauzi
+#
+# Date Created: 28/11/2025
+#
+# Email: c5028673@newcastle.ac.uk
+#
+#-------------------------------------------------------------------------------
+
 # 1 SETUP AND INITIALIZATION
 
 all_enrolments        = list()
@@ -152,7 +168,8 @@ rm(list = c("all_enrolments",
             "df_quiz_grouped",
             "df_quiz_metrics",
             "df_merged_step1",
-            "df_final_raw"))
+            "df_final_raw")
+   )
 
 rm(list = ls(pattern = "cyber.security.*"))
 
