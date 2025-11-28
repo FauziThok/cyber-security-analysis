@@ -114,7 +114,9 @@ df_activity_grouped  = group_by(df_activity_filtered,
 # Summary statistics
 df_activity_metrics  = summarise(df_activity_grouped,
                                  total_steps_completed = n_distinct(step),         
-                                 week1_steps = n_distinct(step[week_number == 1]), 
+                                 week1_steps = n_distinct(step[week_number == 1]),
+                                 week2_steps = n_distinct(step[week_number == 2]),
+                                 week3_steps = n_distinct(step[week_number == 3]),
                                  .groups = "drop")
 
 # 4.3 FEATURE ENGINEERING FROM QUESTION RESPONSE (CYCLE 3 for 2nd param)
