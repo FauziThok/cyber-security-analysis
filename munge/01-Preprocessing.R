@@ -67,7 +67,7 @@ df_question_response_master = do.call(rbind, all_question_response)
 
 # 4 PREPROCESSING & FEATURE ENGINEERING
 
-# 4.1 FEATURE ENGINEERING FROM ENROLMENTS
+# 4.1 FEATURE ENGINEERING FROM ENROLMENTS DATASET
 # Select relevant columns
 df_enrolments_selected = select(df_enrolments_master, 
                                 learner_id, 
@@ -87,7 +87,7 @@ df_enrolments_clean = mutate(df_enrolments_selected,
   enrolled_at           = ymd_hms(enrolled_at),
   fully_participated_at = ymd_hms(fully_participated_at),
   
-  # Make Completion Flag (CYCLE 1)
+  # Make Completion Flag
   is_completer = !is.na(fully_participated_at),
   
   # Handle Missing Values
@@ -101,7 +101,7 @@ df_enrolments_clean = mutate(df_enrolments_selected,
                                       TRUE ~ as.character(detected_country))
   )
 
-# 4.2 FEATURE ENGINEERING FROM STEP ACTIVITY (CYCLE 3 for 1st & 3rd param)
+# 4.2 FEATURE ENGINEERING FROM STEP ACTIVITY DATASET
 # Filter only completed steps
 df_activity_filtered = filter(df_step_activity_master, 
                               !is.na(last_completed_at))
@@ -119,7 +119,7 @@ df_activity_metrics  = summarise(df_activity_grouped,
                                  week3_steps = n_distinct(step[week_number == 3]),
                                  .groups = "drop")
 
-# 4.3 FEATURE ENGINEERING FROM QUESTION RESPONSE (CYCLE 3 for 2nd param)
+# 4.3 FEATURE ENGINEERING FROM QUESTION RESPONSE DATASET
 # Standardize correct answer indicator
 df_quiz_prep = mutate(df_question_response_master,
                       is_correct = case_when(correct == "true" ~ TRUE, 
