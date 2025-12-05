@@ -1,0 +1,149 @@
+---
+title: "Exploratory Analysis of Learner Behavior in Cyber Security MOOCs"
+author: "Fauzi ."
+date: "`r format(Sys.time(), '%B %d, %Y')`"
+output: 
+  pdf_document:
+    #toc: true
+    #toc_depth: 2
+    latex_engine: xelatex
+    keep_tex: true
+    fig_caption: true
+  html_document:
+    toc: true
+    toc_depth: 3
+    toc_float: true
+    theme: readable
+    code_folding: hide
+    df_print: paged
+abstract: |
+  This report investigates a significant drop in learner retention rates observed between the first run and subsequent runs of the Cyber Security MOOC. By analyzing enrolment and activity data from seven course runs, we determined that the decline was not caused by demographic shifts (as 89% of demographic data is missing). Instead, behavioral analysis reveals a structural change: the criteria for "Full Participation" became significantly stricter in later runs.
+header-includes:
+  \renewcommand{\abstractname}{Executive Summary}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+```{r initialization, include=FALSE}
+#knitr::opts_knit$set(root.dir = normalizePath('..'))
+```
+
+```{r projectTemplate, include=FALSE}
+library('ProjectTemplate')
+load.project()
+```
+
+## 1 Business Understanding
+
+### 1.1 Background
+
+Massive Open Online Courses (MOOCs) have become popular in global education, offering free or low-cost access to courses for anyone, everywhere. In 2012, FutureLearn (a UK-based MOOC platform) was launched, and as a MOOC provider, it partnered with institutions such as Newcastle University. The MOOC "Cyber Security: Safety at Home, Online, in Life" was developed by Newcastle University and delivered seven times from 2016 to 2018 through the FutureLearn platform. The course aimed to explore practical cyber security, including online personal privacy, payment security, and security in the future home. It was designed for delivery over a period of three weeks, allowing participants to complete the modules, which included videos, readings, quizzes, and activities. While MOOCs offer numerous valuable educational resources, the high number of dropouts is a significant drawback (Alamri et al., 2019). Therefore, a statistical analysis of the Cyber Security MOOC dataset is crucial to optimise learning design and ensure the quality standards of the course.
+
+### 1.2 Business Objective
+
+The objective of the data analysis presented in this report is to explore learner retention, engagement, and assessment data from the Cyber Security MOOC dataset over its seven iterations. The aim is to answer the following two business questions:
+
+1. How does the completion rate trend across seven iterations of Cyber Security MOOC?
+2. What is the root cause of the completion rate trend changes if looked at from demographics, geolocation and course structure factors?
+
+Additionally, this report will discuss the methodology employed in this analysis, utilizing two cycles of the CRISP-DM framework. Additionally, it will address the challenges encountered during the data analysis process and suggest potential improvements for future work.
+
+
+### 1.3 Business Success Criteria
+
+The success of this analysis would be measured by its ability to quantify the evolution of learner retention rates across the seven course runs, explicitly identifying the magnitude of any structural breaks in performance. Beyond trend identification, the project aims to conclusively diagnose the root cause of these shifts by systematically testing competing hypotheses to determine whether they are driven by exogenous factors (such as learner demographics and geolocation) or endogenous changes in course structure and assessment rigor.
+
+## 2 Data Understanding 
+
+### 2.1 Data Description & Surface Properties
+
+The analysis utilises a dataset aggregated from seven distinct runs of the MOOC "Cyber Security: Safety at Home, Online, in Life". The raw data consists of CSV files linked by a unique learner_id. For this investigation, we used three primary file types available for every run (where [run] represents the course iteration 1 through 7):
+
+* “cyber-security-[run]_enrolments.csv” – This file consists of learner profile data, including enrolment timestamps, completion status (fully_participated_at), and demographic attributes (such as gender, age range, education level, and country) by learner for each specific course run.
+
+* cyber-security-[run]_step-activity.csv: This file consists of granular engagement logs recording the precise timestamps when learners visited and completed specific course steps, organized by week number and step number.
+
+* cyber-security-[run]_question-response.csv: This file consists of assessment performance data, detailing learner responses to specific quiz questions and the correctness of those answers (True/False) by learner and course run.
+
+A detailed breakdown of the dataset dimensions across the seven iterations is presented in **Table 1**. As observed, the volume of data varies significantly, with Run 1 contributing the largest share of records due to its high enrolment numbers.
+
+```{r table_raw_data_summary, echo=FALSE}
+
+# Create Table 1: Dataset Dimensions Summary
+summary_table <- tribble(
+  ~Run,    ~Enrolments,    ~"Step Activity", ~"Question Response",
+  "Run 1", "14,394 x 13",  "143,092 x 6",    "77,002 x 10",
+  "Run 2", "6,488 x 13",   "64,809 x 6",     "22,463 x 10",
+  "Run 3", "3,361 x 13",   "46,614 x 6",     "16,520 x 10",
+  "Run 4", "3,992 x 13",   "54,524 x 6",     "21,116 x 10",
+  "Run 5", "3,544 x 13",   "54,257 x 6",     "18,752 x 10",
+  "Run 6", "3,175 x 13",   "31,472 x 6",     "10,533 x 10",
+  "Run 7", "2,342 x 13",   "28,304 x 6",     "10,077 x 10"
+)
+
+# Show the table
+kable(summary_table, 
+      align = "lccc",
+      caption = "Dimensions (Rows x Columns) of Primary Datasets per Course Run")
+```
+
+### 2.2 Rationale for Data Selection
+
+We prioritized the Enrolment and Step Activity datasets while excluding others (such as 'Team Members' or 'Video Stats') for the following reasons:
+
+1. The primary goal is to investigate retention. The fully_participated_at timestamp in the Enrolment data is the definitive ground truth for course completion.
+
+2. The Step Activity data provides a granular view of learner effort that is consistent across all seven runs, allowing for fair comparison. Other files, such as 'Video Stats', , were only available for later runs (Run 3+), making them unsuitable for comparing Run 1 against the rest.
+
+### 2.3 Data Quality Assessment
+
+```{r table_data_availability, echo=FALSE}
+# create Table 2: Data Availability Matrix
+# Legend:
+# p = Data Present
+# E = Empty (Header Only)
+# - = Missing (File Not Found)
+
+data_matrix <- tribble(
+  ~"Dataset / File",      ~"CS 1", ~"CS 2", ~"CS 3", ~"CS 4", ~"CS 5", ~"CS 6", ~"CS 7",
+  "Enrolments",           "p",     "p",     "p",     "p",     "p",     "p",     "p",
+  "Step Activity",        "p",     "p",     "p",     "p",     "p",     "p",     "p",
+  "Question Response",    "p",     "p",     "p",     "p",     "p",     "p",     "p",
+  "Team Members",         "-",     "p",     "p",     "p",     "p",     "p",     "p",
+  "Video Stats",          "-",     "-",     "p",     "p",     "p",     "p",     "p",
+  "Archetype Survey",     "e",     "e",     "p",     "p",     "p",     "p",     "p",
+  "Leaving Survey",       "e",     "e",     "e",     "p",     "p",     "p",     "p",
+  "Weekly Sentiment",     "e",     "e",     "e",     "e",     "p",     "p",     "p"
+)
+
+# show the table
+kable(data_matrix, 
+      align = "lccccccc",
+      caption = "Data Availability Matrix across Course Runs. Legend: [p] Present, [e] Empty/Header Only, [-] Missing.")
+```
+
+**Data Integrity Analysis based on Table 2:**
+
+* **Core Consistency:** The core datasets required for performance analysis (**Enrolments, Step Activity, Question Response**) are fully available across all seven runs (marked with ✅). This consistency validates the feasibility of a comprehensive longitudinal study comparing Run 1 through Run 7.
+* **Pilot Phase Limitations:** **Course 1 (CS1)** is the most "bare-bones" iteration, lacking data for Team Members and Video Stats (❌), and containing empty files for qualitative surveys (⚠️). This reinforces the characterization of Run 1 as a **Pilot Project** or baseline implementation, distinct from the more mature subsequent runs.
+* **Survey Data Unreliability:** Qualitative data sources (Surveys and Sentiment) suffer from inconsistent availability, with empty files (⚠️) appearing frequently in early runs. Consequently, these datasets were excluded from the primary analysis to maintain comparable metrics across the entire timeline.
+
+
+(Addressing: Quality discussion)
+A critical quality inspection revealed significant limitations in the demographic variables. As detailed in the analysis (Cycle 2), approximately 89% of values in the gender, age_range, and education columns are recorded as "Unknown."
+
+- Impact: This high level of missingness introduces severe bias if used for predictive modeling.
+
+- Mitigation: Consequently, this report treats demographic data as unreliable for explaining retention trends and prioritizes high-quality behavioral data (Step Activity), which has 100% completeness for active learners.
+
+### 2.4 Data Transformations
+
+To prepare the raw data for analysis, three specific transformations were performed:
+
+1. Vertical Concatenation: Seven separate enrolment CSV files were merged vertically to create a single longitudinal dataset, with a new categorical column course_id added to distinguish between runs (e.g., "CS1", "CS2").
+
+2. Type Conversion: All timestamp columns (originally strings) were parsed into standard DateTime objects to enable time-series calculations.
+
+3. Feature Engineering: A binary target variable, is_completer, was constructed. Learners with a non-null fully_participated_at timestamp were tagged as TRUE, while those with null values were tagged as FALSE. This transformation was essential to quantify the "Success Rate" metric used in Cycle 1.
