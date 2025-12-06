@@ -1,0 +1,515 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\renewcommand{\abstractname}{Executive Summary}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Diagnosing the Collapse of Completion Rates in the Cyber Security MOOC},
+  pdfauthor={Fauzi .},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Diagnosing the Collapse of Completion Rates in the Cyber Security
+MOOC}
+\author{Fauzi .}
+\date{December 06, 2025}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+This report investigates a significant drop in learner retention rates
+observed between the first run and subsequent runs of the Cyber Security
+MOOC. By analyzing enrolment and activity data from seven course runs,
+we determined that the decline was not caused by demographic shifts (as
+89\% of demographic data is missing). Instead, behavioral analysis
+reveals a structural change: the criteria for ``Full Participation''
+became significantly stricter in later runs.
+\end{abstract}
+
+\section{1 Business Understanding}\label{business-understanding}
+
+\subsection{1.1 Background}\label{background}
+
+Massive Open Online Courses (MOOCs) have become popular in global
+education, offering free access to courses for anyone, everywhere. In
+2012, FutureLearn (a UK-based MOOC platform) was launched, and as a MOOC
+provider, it partnered with institutions such as Newcastle University.
+Through the FutureLearn platform, the MOOC ``Cyber Security: Safety at
+Home, Online, in Life'' developed by Newcastle University was delivered
+seven times from 2016 to 2018.
+
+The course aimed to explore practical cyber security, including online
+personal privacy, payment security, and security in the future home. It
+was designed for delivery over a period of three weeks, allowing
+participants to complete the modules, which included readings, videos,
+and quizzes. While MOOCs offer numerous valuable educational resources,
+the high number of dropouts is a significant drawback (Alamri et al.,
+2019). Therefore, a statistical analysis of the Cyber Security MOOC
+dataset is crucial to optimize learning design and ensure the quality
+standards of the course.
+
+\subsection{1.2 Business Objective}\label{business-objective}
+
+The objective of the data analysis presented in this report is to
+explore learner retention, engagement, and assessment data from the
+Cyber Security MOOC dataset over its seven iterations. The aim is to
+answer the following two business questions:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  How have learner interest (volume) and retention rates evolved across
+  the seven iterations of the course?
+\item
+  What are the primary factors driving the observed changes in
+  completion rate trends: learner characteristics or course structure?
+\end{enumerate}
+
+Additionally, this report will discuss the methodology employed in this
+analysis, utilizing two cycles of the CRISP-DM framework. Additionally,
+it will address the challenges encountered during the data analysis
+process and suggest potential improvements for future work.
+
+\subsection{1.3 Business Success
+Criteria}\label{business-success-criteria}
+
+The success of this analysis would be measured by its ability to
+quantify the evolution of learner retention rates across the seven
+course runs, explicitly identifying the magnitude of any structural
+breaks in performance. Beyond trend identification, the project aims to
+conclusively diagnose the root cause of these shifts by systematically
+testing competing hypotheses to determine whether they are driven by
+exogenous factors (such as learner demographics and geolocation) or
+endogenous changes in course structure and assessment rigor.
+
+\section{2 Data Understanding}\label{data-understanding}
+
+\subsection{2.1 Data Description}\label{data-description}
+
+The raw data consists of relational CSV files linked by a unique
+\texttt{learner\_id}. Detailed descriptions of each file are provided
+below (where \texttt{{[}run{]}} represents the course iteration 1
+through 7):
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{cyber-security-{[}run{]}\_enrolments.csv} - This file consists
+  of learner profile data, including enrolment timestamps, completion
+  status, and demographic attributes (such as gender, age range,
+  education level, and country) by learner.
+\item
+  \texttt{cyber-security-{[}run{]}\_step-activity.csv} - This file
+  consists of granular engagement logs recording the timestamps when
+  learners visited and completed specific course steps.
+\item
+  \texttt{cyber-security-{[}run{]}\_question-response.csv} - This file
+  consists of assessment performance data, detailing learner responses
+  to specific quiz questions and the correctness of those answers.
+\item
+  \texttt{cyber-security-{[}run{]}\_team-member.csv} - This file lists
+  the instructional team and facilitators managing the course.
+\item
+  \texttt{cyber-security-{[}run{]}\_video-stats.csv} - This file
+  consists of aggregate video consumption metrics, such as total views,
+  and seconds watched per video step.
+\item
+  \texttt{cyber-security-{[}run{]}\_archetype-survey-responses.csv} -
+  This file classifies learners into specific ``archetypes'' (e.g.,
+  Advancer and Explorer).
+\item
+  \texttt{cyber-security-{[}run{]}\_leaving-survey-responses.csv} - This
+  file consists of qualitative feedback from learners who formally
+  withdrew from the course.
+\item
+  \texttt{cyber-security-{[}run{]}\_weekly-sentiment-survey-responses.csv}
+  - This file captures responses to weekly surveys regarding learner
+  experience.
+\end{itemize}
+
+A detailed breakdown of the dataset dimensions across the seven
+iterations is presented in \textbf{Table 1}. As observed, the volume of
+data varies significantly, with Run 1 contributing the largest share of
+records due to its high enrolment numbers.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0248}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0992}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1157}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1488}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1074}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0992}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1405}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1240}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1405}}@{}}
+\caption{Dimensions (Rows x Columns) of Datasets per Course
+Run}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+CS
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Enrol-ments
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Step Activity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Question Response
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Team Members
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Video Stats
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Archetype Survey
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Leaving Survey
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Weekly Sentiment
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+CS
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Enrol-ments
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Step Activity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Question Response
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Team Members
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Video Stats
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Archetype Survey
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Leaving Survey
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Weekly Sentiment
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 14,394x13 & 143,092x6 & 77,002x10 & - & - & 0x4 & 0x8 & 0x5 \\
+2 & 6,488x13 & 64,809x6 & 22,463x10 & 23x5 & - & 0x4 & 0x8 & 0x5 \\
+3 & 3,361x13 & 46,614x6 & 16,520x10 & 14x5 & 13x28 & 47x4 & 0x8 & 0x5 \\
+4 & 3,992x13 & 54,524x6 & 21,116x10 & 13x5 & 13x28 & 319x4 & 67x8 &
+0x5 \\
+5 & 3,544x13 & 54,257x6 & 18,752x10 & 15x5 & 13x28 & 326x4 & 173x8 &
+1x5 \\
+6 & 3,175x13 & 31,472x6 & 10,533x10 & 14x5 & 13x28 & 208x4 & 83x8 &
+103x5 \\
+7 & 2,342x13 & 28,304x6 & 10,077x10 & 13x5 & 13x28 & 174x4 & 80x8 &
+77x5 \\
+\end{longtable}
+
+\subsection{2.2 Data Quality Assessment}\label{data-quality-assessment}
+
+Data quality assessment would be used to identify issues with data
+quality. One of the most important steps was analizing data availability
+before starting the preprocessing. The data availability matrix is
+presented in \textbf{Table 2}.
+
+\begin{longtable}[]{@{}llllllll@{}}
+\caption{Data Availability Matrix across Course Runs (CS). Legend:
+{[}p{]} Present, {[}e{]} Empty/Header Only, {[}-{]}
+Missing.}\tabularnewline
+\toprule\noalign{}
+Dataset / File & CS 1 & CS 2 & CS 3 & CS 4 & CS 5 & CS 6 & CS 7 \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Dataset / File & CS 1 & CS 2 & CS 3 & CS 4 & CS 5 & CS 6 & CS 7 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Enrolments & p & p & p & p & p & p & p \\
+Step Activity & p & p & p & p & p & p & p \\
+Question Response & p & p & p & p & p & p & p \\
+Team Members & - & p & p & p & p & p & p \\
+Video Stats & - & - & p & p & p & p & p \\
+Archetype Survey & e & e & p & p & p & p & p \\
+Leaving Survey & e & e & e & p & p & p & p \\
+Weekly Sentiment & e & e & e & e & p & p & p \\
+\end{longtable}
+
+\textbf{Table 2} shows that enrolments, step activity, and question
+datasets were fully available across all seven runs, marked with the
+letter ``p''. Missing question response and team member datasets
+occurred in course runs 1 and 2. Additionally, courses 1 and 2 had empty
+datasets (header only) in the archetype survey, the leaving survey, and
+the weekly sentiment survey. Fully available datasets were only
+available for course runs 5, 6, and 7. Due to the inconsistent
+availability (missing and empty/header only) of files in early runs,
+team members, video stats, archetype survey, leaving survey, and weekly
+sentiment datasets were excluded from the primary analysis to maintain
+comparable metrics across the entire runs.
+
+\section{3 Data Preparation}\label{data-preparation}
+
+\subsection{3.1 Data Selection}\label{data-selection}
+
+Based on the data availability matrix across course runs (\textbf{Table
+2}) in the data quality assessment section, the dataset that would be
+used for this analysis, listed below:
+
+\begin{itemize}
+\tightlist
+\item
+  Enrolments
+\item
+  Step activity
+\item
+  Question response
+\end{itemize}
+
+The reasons behind this selection were the full availability of the
+datasets from course runs 1 to 7, and these datasets were relevant to
+the objective, which was to investigate the collapse of completion
+rates. The enrolments dataset was useful for creating the completeness
+rate and demographic analysis. Additionally, the step activity and the
+question response were used to identify the learner behaviour through
+the courses. On the other hand, we excluded other datasets, such as team
+members, video statistics, archetype survey, leaving survey, and weekly
+sentiment datasets, from the main analysis due to missing files and
+insufficient content.
+
+The analysis utilized a dataset aggregated from seven distinct runs of
+the Cyber Security MOOC, comprising 37,296 unique learners. The
+variables in the final dataset are shown in the following list:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Enrollment and demographic variables:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{learner\_id}: A unique identifier for each participant.
+  \item
+    \texttt{course\_id}: Specific course run identifier (CS1 -- CS7).
+  \item
+    \texttt{enrolled\_at}: Course registration timestamp.
+  \item
+    \texttt{fully\_participated\_at}: Timestamp of full participation.
+  \item
+    \texttt{detected\_country}: The ISO code representing the learner's
+    detected location.
+  \item
+    \texttt{gender}: The self-reported gender of the learner
+    (male/female).
+  \item
+    \texttt{age\_range}: Categorical variable representing the learner's
+    age group.
+  \item
+    \texttt{highest\_education\_level}: The highest academic
+    qualification reported by the learner.
+  \item
+    \texttt{employment\_status}: The learner's current work status.
+  \item
+    \texttt{employment\_area}: The specific industry or sector of the
+    learner's employment.
+  \item
+    \texttt{is\_completer}: A boolean indicator (True/False) denoting if
+    the learner completed the course. It was generated from the
+    \texttt{fully\_participated\_at} column.
+  \end{itemize}
+\item
+  Step activity variables:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{total\_steps\_completed}: The total count of learning steps
+    finished by the learner throughout the course.
+  \item
+    \texttt{week1\_steps}: Number of steps completed during the first
+    week, derived by counting unique \texttt{step} entries where
+    \texttt{week\_number} equals 1.
+  \item
+    \texttt{week2\_steps}: Number of steps completed during the second
+    week, derived by counting unique \texttt{step} entries where
+    \texttt{week\_number} equals 2.
+  \item
+    \texttt{week3\_steps}: Number of steps completed during the third
+    week, derived by counting unique \texttt{step} entries where
+    \texttt{week\_number} equals 3.
+  \end{itemize}
+\item
+  Question response variable:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{quiz\_pass\_rate}: The ratio or percentage of quizzes
+    successfully passed by the learner, calculated from
+    \texttt{is\_correct} column.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{3.2 Data Preprocessing}\label{data-preprocessing}
+
+The raw dataset was distributed across seven course runs. To prepare the
+data for analysis, a preprocessing pipeline was implemented using the
+\texttt{dplyr}, \texttt{tidyr}, and \texttt{lubridate} libraries within
+the \texttt{tidyverse} package. This process involved data aggregation,
+cleaning, feature engineering, and final integration.
+
+\subsubsection{3.2.1 Data Aggregation}\label{data-aggregation}
+
+The first step of data integration was to aggregate data from seven
+separate source files (CSV). An iterative loop was employed to load the
+enrollment, step activity, and question response logs for each run.
+During this process, a unique identifier (\texttt{course\_id}) ranging
+from CS1 to CS7 was appended to each record to identify the specific
+course run. These individual datasets were then vertically concatenated
+to create three master dataframes: \texttt{df\_enrolments\_master},
+\texttt{df\_step\_activity\_master}, and
+\texttt{df\_question\_response\_master}.
+
+\subsubsection{3.2.2 Data Cleaning}\label{data-cleaning}
+
+The data cleaning process focused on ensuring consistency and handling
+missing information in the enrollment records. The \texttt{enrolled\_at}
+and \texttt{fully\_participated\_at} variables were converted into
+standard date-time objects to facilitate temporal analysis. To address
+incomplete demographic data, missing values (NA) in categorical
+variables (\texttt{gender}, \texttt{age\_range},
+\texttt{highest\_education\_level}, \texttt{employment\_status}, and
+\texttt{employment\_area}) were imputed with the label ``Unknown''
+rather than being dropped. Additionally, inconsistencies in the
+\texttt{detected\_country} field (such as nulls or placeholder dashes
+``--'') were standardized to ``Unknown''.
+
+\subsubsection{3.2.3 Feature Engineering}\label{feature-engineering}
+
+New variables, as outlined in Section 3.1 (Data Selection), were derived
+from the raw logs to quantify learner behavior and performance:
+
+\begin{itemize}
+\item
+  Completion status: A boolean variable, \texttt{is\_completer}, was
+  generated based on the existence of a timestamp in the
+  \texttt{fully\_participated\_at} column.
+\item
+  Activity metrics: Step activity logs were filtered to include only
+  completed steps. These were then aggregated to calculate the
+  \texttt{total\_steps\_completed} per learner. Additionally, step
+  counts were broken down by week (\texttt{week1\_steps},
+  \texttt{week2\_steps}, \texttt{week3\_steps}) to capture engagement
+  trends over time.
+\item
+  Quiz performance: The raw question response data contained
+  inconsistent indicators for correct answers (e.g., ``True'', ``true'',
+  and boolean TRUE). These were standardized to a single boolean format.
+  A \texttt{quiz\_pass\_rate} feature was then calculated by averaging
+  the correctness of all attempts made by a learner.
+\end{itemize}
+
+\subsubsection{3.2.4 Data Integration}\label{data-integration}
+
+The final stage of data processing involved merging the processed
+components into a unified analytical dataset (\texttt{df\_final}). A
+left-join was utilized, using \texttt{learner\_id} and
+\texttt{course\_id} as the primary keys, with the enrollment data
+serving as the base table. This ensured that all enrolled learners were
+retained in the analysis, regardless of their activity level.
+Consequently, learners with no records in the step activity or quiz
+tables were assigned a value of 0 for step counts and specific metric
+fields to accurately reflect their lack of participation. Finally,
+\texttt{df\_enrolments\_master}, \texttt{df\_step\_activity\_master},
+\texttt{df\_question\_response\_master}, and the final dataset
+(\texttt{df\_final}) were cached locally to optimize the workflow,
+prevent redundant reprocessing, and ensure the reproducibility of the
+analysis.
+
+\section{4 Modeling}\label{modeling}
+
+\subsection{4.1 Cycle 1: Trend Analysis of Learner
+Retention}\label{cycle-1-trend-analysis-of-learner-retention}
+
+\subsection{4.2 Cycle 2: Hypothesis Testing for Completion Rate
+Decline}\label{cycle-2-hypothesis-testing-for-completion-rate-decline}
+
+\section{5 Evaluation}\label{evaluation}
+
+\section{6 Deployment}\label{deployment}
+
+\section{References}\label{references}
+
+Alamri, A., Alshehri, M., Cristea, A., Pereira, F., Oliveira, E., Shi,
+L., \ldots{} \& Stewart, C. (2019). Predicting moocs dropout using only
+two easily obtainable features from the first week's activities.,
+163-173. \url{https://doi.org/10.1007/978-3-030-22244-4_20}
+
+\end{document}
