@@ -1,8 +1,14 @@
 ---
-title: "Exploratory Analysis of Learner Behavior in Cyber Security MOOCs"
+title: "Diagnosing the Collapse of Completion Rates in the Cyber Security MOOC"
 author: "Fauzi ."
 date: "`r format(Sys.time(), '%B %d, %Y')`"
 output: 
+  pdf_document:
+    #toc: true
+    #toc_depth: 2
+    latex_engine: xelatex
+    keep_tex: true
+    fig_caption: true
   html_document:
     toc: true
     toc_depth: 3
@@ -10,12 +16,6 @@ output:
     theme: readable
     code_folding: hide
     df_print: paged
-  pdf_document:
-    #toc: true
-    #toc_depth: 2
-    latex_engine: xelatex
-    keep_tex: true
-    fig_caption: true
 abstract: |
   This report investigates a significant drop in learner retention rates observed between the first run and subsequent runs of the Cyber Security MOOC. By analyzing enrolment and activity data from seven course runs, we determined that the decline was not caused by demographic shifts (as 89% of demographic data is missing). Instead, behavioral analysis reveals a structural change: the criteria for "Full Participation" became significantly stricter in later runs.
 header-includes:
@@ -122,19 +122,43 @@ kable(data_matrix,
       caption = "Data Availability Matrix across Course Runs. Legend: [p] Present, [e] Empty/Header Only, [-] Missing.")
 ```
 
-Table 2 shows that enrolments, step activity, and question datasets were fully available across all seven runs, marked with the letter "p". Missing question response and team member datasets occurred in course runs 1 and 2. Additionally, courses 1 and 2 had empty datasets (header only) in the archetype survey, the leaving survey, and the weekly sentiment survey. Fully available datasets were only available for course runs 5, 6, and 7. Due to the inconsistent availability (missing and empty) of files in early runs, team members, video stats, archetype survey, leaving survey, and weekly sentiment datasets were excluded from the primary analysis to maintain comparable metrics across the entire runs.
+**Table 2** shows that enrolments, step activity, and question datasets were fully available across all seven runs, marked with the letter "p". Missing question response and team member datasets occurred in course runs 1 and 2. Additionally, courses 1 and 2 had empty datasets (header only) in the archetype survey, the leaving survey, and the weekly sentiment survey. Fully available datasets were only available for course runs 5, 6, and 7. Due to the inconsistent availability (missing and empty/header only) of files in early runs, team members, video stats, archetype survey, leaving survey, and weekly sentiment datasets were excluded from the primary analysis to maintain comparable metrics across the entire runs.
 
 ## 3 Data Preparation
 
-### 3.1 Rationale for Data Selection
+### 3.1 Data Selection
 
-We prioritized the Enrolment and Step Activity datasets while excluding others (such as 'Team Members' or 'Video Stats') for the following reasons:
+Based on the data availability matrix across course runs (**Table 2**) in the data quality assessment section, the dataset that would be used for this analysis, listed below:
 
-1. The primary goal is to investigate retention. The fully_participated_at timestamp in the Enrolment data is the definitive ground truth for course completion.
+- Enrolments
+- Step activity
+- Question response
 
-2. The Step Activity data provides a granular view of learner effort that is consistent across all seven runs, allowing for fair comparison. Other files, such as 'Video Stats', , were only available for later runs (Run 3+), making them unsuitable for comparing Run 1 against the rest.
+The reasons behind this selection were the full availability of the datasets from course runs 1 to 7, and these datasets were relevant to the objective, which was to investigate the collapse of completion rates. The enrolments dataset was useful for creating the completeness rate and demographic analysis. Additionally, the step activity and the question response were used to identify the learner behaviour through the courses. On the other hand, we excluded other datasets, such as team members, video statistics, archetype survey, leaving survey, and weekly sentiment datasets, from the main analysis due to file and content leaks.
 
-### 3.2 Data Transformations
+The analysis utilized a dataset aggregated from seven distinct runs of the Cyber Security MOOC. The variables in the final dataset are shown in the following list:
+
+1. Enrollment and demographic variables:
+    - learner_id: A unique identifier for each participant.
+    - course_id: Specific course run identifier (CS1 – CS7).
+    - enrolled_at: Course registration timestamp.
+    - fully_participated_at: Timestamp of full participation.
+    - detected_country: The ISO code representing the learner's detected location.
+    - gender: The self-reported gender of the learner (male/female).
+    - age_range: Categorical variable representing the learner's age group.
+    - highest_education_level: The highest academic qualification reported by the learner.
+    - employment_status: The learner's current work status.
+    - employment_area: The specific industry or sector of the learner's employment.
+    - is_completer: A boolean indicator (True/False) denoting if the learner completed the course.
+2. Step activity variables:
+    - total_steps_completed: The total count of learning steps finished by the learner throughout the course.
+    - week1_steps: Number of steps completed during the first week.
+    - week2_steps: Number of steps completed during the second week.
+    - week3_steps: Number of steps completed during the third week.
+3. Question response variable:
+    - quiz_pass_rate: The ratio or percentage of quizzes successfully passed by the learner. 
+
+### 3.2 Data Preprocessing
 
 To prepare the raw data for analysis, three specific transformations were performed:
 
@@ -144,7 +168,14 @@ To prepare the raw data for analysis, three specific transformations were perfor
 
 3. Feature Engineering: A binary target variable, is_completer, was constructed. Learners with a non-null fully_participated_at timestamp were tagged as TRUE, while those with null values were tagged as FALSE. This transformation was essential to quantify the "Success Rate" metric used in Cycle 1.
 
+## 4 Modeling
+### 4.1 Cycle 1: Trend Analysis of Learner Retention
 
+### 4.2 Cycle 2: Hypothesis Testing for Completion Rate Decline
+
+## 5 Evaluation
+
+## 6 Deployment
 
 
 ## References
