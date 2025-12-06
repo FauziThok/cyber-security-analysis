@@ -5,13 +5,13 @@ date: "`r format(Sys.time(), '%B %d, %Y')`"
 output: 
   pdf_document:
     #toc: true
-    #toc_depth: 2
+    #toc_depth: 3
     latex_engine: xelatex
     keep_tex: true
     fig_caption: true
   html_document:
     toc: true
-    toc_depth: 3
+    toc_depth: 4
     toc_float: true
     theme: readable
     code_folding: hide
@@ -35,15 +35,16 @@ library('ProjectTemplate')
 load.project()
 ```
 
-## 1 Business Understanding
 
-### 1.1 Background
+# 1 Business Understanding
+
+## 1.1 Background
 
 Massive Open Online Courses (MOOCs) have become popular in global education, offering free access to courses for anyone, everywhere. In 2012, FutureLearn (a UK-based MOOC platform) was launched, and as a MOOC provider, it partnered with institutions such as Newcastle University. Through the FutureLearn platform, the MOOC "Cyber Security: Safety at Home, Online, in Life" developed by Newcastle University was delivered seven times from 2016 to 2018.
 
 The course aimed to explore practical cyber security, including online personal privacy, payment security, and security in the future home. It was designed for delivery over a period of three weeks, allowing participants to complete the modules, which included readings, videos, and quizzes. While MOOCs offer numerous valuable educational resources, the high number of dropouts is a significant drawback (Alamri et al., 2019). Therefore, a statistical analysis of the Cyber Security MOOC dataset is crucial to optimize learning design and ensure the quality standards of the course.
 
-### 1.2 Business Objective
+## 1.2 Business Objective
 
 The objective of the data analysis presented in this report is to explore learner retention, engagement, and assessment data from the Cyber Security MOOC dataset over its seven iterations. The aim is to answer the following two business questions:
 
@@ -52,24 +53,25 @@ The objective of the data analysis presented in this report is to explore learne
 
 Additionally, this report will discuss the methodology employed in this analysis, utilizing two cycles of the CRISP-DM framework. Additionally, it will address the challenges encountered during the data analysis process and suggest potential improvements for future work.
 
-### 1.3 Business Success Criteria
+## 1.3 Business Success Criteria
 
 The success of this analysis would be measured by its ability to quantify the evolution of learner retention rates across the seven course runs, explicitly identifying the magnitude of any structural breaks in performance. Beyond trend identification, the project aims to conclusively diagnose the root cause of these shifts by systematically testing competing hypotheses to determine whether they are driven by exogenous factors (such as learner demographics and geolocation) or endogenous changes in course structure and assessment rigor.
 
-## 2 Data Understanding 
 
-### 2.1 Data Description 
+# 2 Data Understanding 
 
-The raw data consists of relational CSV files linked by a unique learner_id. Detailed descriptions of each file are provided below (where [run] represents the course iteration 1 through 7):
+## 2.1 Data Description 
 
-- "cyber-security-[run]_enrolments.csv" - This file consists of learner profile data, including enrolment timestamps, completion status, and demographic attributes (such as gender, age range, education level, and country) by learner.
-- "cyber-security-[run]_step-activity.csv" - This file consists of granular engagement logs recording the timestamps when learners visited and completed specific course steps.
-- "cyber-security-[run]_question-response.csv" - This file consists of assessment performance data, detailing learner responses to specific quiz questions and the correctness of those answers.
-- "cyber-security-[run]_team-member.csv" - This file lists the instructional team and facilitators managing the course.
-- "cyber-security-[run]_video-stats.csv" - This file consists of aggregate video consumption metrics, such as total views, and seconds watched per video step.
-- "cyber-security-[run]_archetype-survey-responses.csv" - This file classifies learners into specific "archetypes" (e.g., Advancer and Explorer).
-- "cyber-security-[run]_leaving-survey-responses.csv "- This file consists of qualitative feedback from learners who formally withdrew from the course.
-- "cyber-security-[run]_weekly-sentiment-survey-responses.csv" - This file captures responses to weekly surveys regarding learner experience.
+The raw data consists of relational CSV files linked by a unique `learner_id`. Detailed descriptions of each file are provided below (where `[run]` represents the course iteration 1 through 7):
+
+- `cyber-security-[run]_enrolments.csv` - This file consists of learner profile data, including enrolment timestamps, completion status, and demographic attributes (such as gender, age range, education level, and country) by learner.
+- `cyber-security-[run]_step-activity.csv` - This file consists of granular engagement logs recording the timestamps when learners visited and completed specific course steps.
+- `cyber-security-[run]_question-response.csv` - This file consists of assessment performance data, detailing learner responses to specific quiz questions and the correctness of those answers.
+- `cyber-security-[run]_team-member.csv` - This file lists the instructional team and facilitators managing the course.
+- `cyber-security-[run]_video-stats.csv` - This file consists of aggregate video consumption metrics, such as total views, and seconds watched per video step.
+- `cyber-security-[run]_archetype-survey-responses.csv` - This file classifies learners into specific "archetypes" (e.g., Advancer and Explorer).
+- `cyber-security-[run]_leaving-survey-responses.csv` - This file consists of qualitative feedback from learners who formally withdrew from the course.
+- `cyber-security-[run]_weekly-sentiment-survey-responses.csv` - This file captures responses to weekly surveys regarding learner experience.
 
 A detailed breakdown of the dataset dimensions across the seven iterations is presented in **Table 1**. As observed, the volume of data varies significantly, with Run 1 contributing the largest share of records due to its high enrolment numbers.
 
@@ -77,7 +79,7 @@ A detailed breakdown of the dataset dimensions across the seven iterations is pr
 
 # Create Table 1: Dataset Dimensions Summary
 summary_table <- tribble(
-  ~"Run", ~"Enrol-ments", ~"Step Activity", ~"Question Response", ~"Team Members", ~"Video Stats", ~"Archetype Survey", ~"Leaving Survey", ~"Weekly Sentiment",
+  ~"CS", ~"Enrol-ments", ~"Step Activity", ~"Question Response", ~"Team Members", ~"Video Stats", ~"Archetype Survey", ~"Leaving Survey", ~"Weekly Sentiment",
   "1", "14,394x13", "143,092x6",  "77,002x10",  "-",      "-",      "0x4",    "0x8",    "0x5",
   "2", "6,488x13",  "64,809x6",   "22,463x10",  "23x5",   "-",      "0x4",    "0x8",    "0x5",
   "3", "3,361x13",  "46,614x6",   "16,520x10",  "14x5",   "13x28",  "47x4",   "0x8",    "0x5",
@@ -88,12 +90,12 @@ summary_table <- tribble(
 )
 
 # Show the table
-kable(summary_table, 
-      align = "ccccccccc",
-      caption = "Dimensions (Rows x Columns) of Datasets per Course Run")
+knitr::kable(summary_table, 
+             align = "l",
+             caption = "Dimensions (Rows x Columns) of Datasets per Course Run")
 ```
 
-### 2.2 Data Quality Assessment
+## 2.2 Data Quality Assessment
 
 Data quality assessment would be used to identify issues with data quality. One of the most important steps was analizing data availability before starting the preprocessing. The data availability matrix is presented in **Table 2**.
 
@@ -104,7 +106,7 @@ Data quality assessment would be used to identify issues with data quality. One 
 # E = Empty (Header Only)
 # - = Missing (File Not Found)
 
-data_matrix <- tribble(
+data_availability_matrix <- tribble(
   ~"Dataset / File",    ~"CS 1", ~"CS 2", ~"CS 3", ~"CS 4", ~"CS 5", ~"CS 6", ~"CS 7",
   "Enrolments",         "p",     "p",     "p",     "p",     "p",     "p",     "p",
   "Step Activity",      "p",     "p",     "p",     "p",     "p",     "p",     "p",
@@ -117,16 +119,17 @@ data_matrix <- tribble(
 )
 
 # show the table
-kable(data_matrix, 
-      align = "lccccccc",
-      caption = "Data Availability Matrix across Course Runs. Legend: [p] Present, [e] Empty/Header Only, [-] Missing.")
+knitr::kable(data_availability_matrix, 
+             align = "l",
+             caption = "Data Availability Matrix across Course Runs (CS). Legend: [p] Present, [e] Empty/Header Only, [-] Missing.")
 ```
 
 **Table 2** shows that enrolments, step activity, and question datasets were fully available across all seven runs, marked with the letter "p". Missing question response and team member datasets occurred in course runs 1 and 2. Additionally, courses 1 and 2 had empty datasets (header only) in the archetype survey, the leaving survey, and the weekly sentiment survey. Fully available datasets were only available for course runs 5, 6, and 7. Due to the inconsistent availability (missing and empty/header only) of files in early runs, team members, video stats, archetype survey, leaving survey, and weekly sentiment datasets were excluded from the primary analysis to maintain comparable metrics across the entire runs.
 
-## 3 Data Preparation
 
-### 3.1 Data Selection
+# 3 Data Preparation
+
+## 3.1 Data Selection
 
 Based on the data availability matrix across course runs (**Table 2**) in the data quality assessment section, the dataset that would be used for this analysis, listed below:
 
@@ -134,49 +137,67 @@ Based on the data availability matrix across course runs (**Table 2**) in the da
 - Step activity
 - Question response
 
-The reasons behind this selection were the full availability of the datasets from course runs 1 to 7, and these datasets were relevant to the objective, which was to investigate the collapse of completion rates. The enrolments dataset was useful for creating the completeness rate and demographic analysis. Additionally, the step activity and the question response were used to identify the learner behaviour through the courses. On the other hand, we excluded other datasets, such as team members, video statistics, archetype survey, leaving survey, and weekly sentiment datasets, from the main analysis due to file and content leaks.
+The reasons behind this selection were the full availability of the datasets from course runs 1 to 7, and these datasets were relevant to the objective, which was to investigate the collapse of completion rates. The enrolments dataset was useful for creating the completeness rate and demographic analysis. Additionally, the step activity and the question response were used to identify the learner behaviour through the courses. On the other hand, we excluded other datasets, such as team members, video statistics, archetype survey, leaving survey, and weekly sentiment datasets, from the main analysis due to missing files and insufficient content.
 
-The analysis utilized a dataset aggregated from seven distinct runs of the Cyber Security MOOC. The variables in the final dataset are shown in the following list:
+The analysis utilized a dataset aggregated from seven distinct runs of the Cyber Security MOOC, comprising 37,296 unique learners. The variables in the final dataset are shown in the following list:
 
 1. Enrollment and demographic variables:
-    - learner_id: A unique identifier for each participant.
-    - course_id: Specific course run identifier (CS1 – CS7).
-    - enrolled_at: Course registration timestamp.
-    - fully_participated_at: Timestamp of full participation.
-    - detected_country: The ISO code representing the learner's detected location.
-    - gender: The self-reported gender of the learner (male/female).
-    - age_range: Categorical variable representing the learner's age group.
-    - highest_education_level: The highest academic qualification reported by the learner.
-    - employment_status: The learner's current work status.
-    - employment_area: The specific industry or sector of the learner's employment.
-    - is_completer: A boolean indicator (True/False) denoting if the learner completed the course.
+    - `learner_id`: A unique identifier for each participant.
+    - `course_id`: Specific course run identifier (CS1 – CS7).
+    - `enrolled_at`: Course registration timestamp.
+    - `fully_participated_at`: Timestamp of full participation.
+    - `detected_country`: The ISO code representing the learner's detected location.
+    - `gender`: The self-reported gender of the learner (male/female).
+    - `age_range`: Categorical variable representing the learner's age group.
+    - `highest_education_level`: The highest academic qualification reported by the learner.
+    - `employment_status`: The learner's current work status.
+    - `employment_area`: The specific industry or sector of the learner's employment.
+    - `is_completer`: A boolean indicator (True/False) denoting if the learner completed the course. It was generated from the `fully_participated_at` column.
 2. Step activity variables:
-    - total_steps_completed: The total count of learning steps finished by the learner throughout the course.
-    - week1_steps: Number of steps completed during the first week.
-    - week2_steps: Number of steps completed during the second week.
-    - week3_steps: Number of steps completed during the third week.
+    - `total_steps_completed`: The total count of learning steps finished by the learner throughout the course.
+    - `week1_steps`: Number of steps completed during the first week, derived by counting unique `step` entries where `week_number` equals 1.
+    - `week2_steps`: Number of steps completed during the second week, derived by counting unique `step` entries where `week_number` equals 2.
+    - `week3_steps`: Number of steps completed during the third week, derived by counting unique `step` entries where `week_number` equals 3.
 3. Question response variable:
-    - quiz_pass_rate: The ratio or percentage of quizzes successfully passed by the learner. 
+    - `quiz_pass_rate`: The ratio or percentage of quizzes successfully passed by the learner, calculated from `is_correct` column. 
 
-### 3.2 Data Preprocessing
+## 3.2 Data Preprocessing
 
-To prepare the raw data for analysis, three specific transformations were performed:
+The raw dataset was distributed across seven course runs. To prepare the data for analysis, a preprocessing pipeline was implemented using the `dplyr`, `tidyr`, and `lubridate` libraries within the `tidyverse` package. This process involved data aggregation, cleaning, feature engineering, and final integration. 
 
-1. Vertical Concatenation: Seven separate enrolment CSV files were merged vertically to create a single longitudinal dataset, with a new categorical column course_id added to distinguish between runs (e.g., "CS1", "CS2").
+### 3.2.1 Data Aggregation
 
-2. Type Conversion: All timestamp columns (originally strings) were parsed into standard DateTime objects to enable time-series calculations.
+The first step of data integration was to aggregate data from seven separate source files (CSV). An iterative loop was employed to load the enrollment, step activity, and question response logs for each run. During this process, a unique identifier (`course_id`) ranging from CS1 to CS7 was appended to each record to identify the specific course run. These individual datasets were then vertically concatenated to create three master dataframes: `df_enrolments_master`, `df_step_activity_master`, and `df_question_response_master`.
 
-3. Feature Engineering: A binary target variable, is_completer, was constructed. Learners with a non-null fully_participated_at timestamp were tagged as TRUE, while those with null values were tagged as FALSE. This transformation was essential to quantify the "Success Rate" metric used in Cycle 1.
+### 3.2.2 Data Cleaning
 
-## 4 Modeling
-### 4.1 Cycle 1: Trend Analysis of Learner Retention
+The data cleaning process focused on ensuring consistency and handling missing information in the enrollment records. The `enrolled_at` and `fully_participated_at` variables were converted into standard date-time objects to facilitate temporal analysis. To address incomplete demographic data, missing values (NA) in categorical variables (`gender`, `age_range`, `highest_education_level`, `employment_status`, and `employment_area`) were imputed with the label "Unknown" rather than being dropped. Additionally, inconsistencies in the `detected_country` field (such as nulls or placeholder dashes "--") were standardized to "Unknown".
 
-### 4.2 Cycle 2: Hypothesis Testing for Completion Rate Decline
+### 3.2.3 Feature Engineering
 
-## 5 Evaluation
+New variables, as outlined in Section 3.1 (Data Selection), were derived from the raw logs to quantify learner behavior and performance:
 
-## 6 Deployment
+- Completion status: A boolean variable, `is_completer`, was generated based on the existence of a timestamp in the `fully_participated_at` column.
+
+- Activity metrics: Step activity logs were filtered to include only completed steps. These were then aggregated to calculate the `total_steps_completed` per learner. Additionally, step counts were broken down by week (`week1_steps`, `week2_steps`, `week3_steps`) to capture engagement trends over time.
+
+- Quiz performance: The raw question response data contained inconsistent indicators for correct answers (e.g., "True", "true", and boolean TRUE). These were standardized to a single boolean format. A `quiz_pass_rate` feature was then calculated by averaging the correctness of all attempts made by a learner.
 
 
-## References
+### 3.2.4 Data Integration 
+
+The final stage of data processing involved merging the processed components into a unified analytical dataset (`df_final`). A left-join was utilized, using `learner_id` and `course_id` as the primary keys, with the enrollment data serving as the base table. This ensured that all enrolled learners were retained in the analysis, regardless of their activity level. Consequently, learners with no records in the step activity or quiz tables were assigned a value of 0 for step counts and specific metric fields to accurately reflect their lack of participation. Finally, `df_enrolments_master`, ` df_step_activity_master`, ` df_question_response_master`, and the final dataset (`df_final`) were cached locally to optimize the workflow, prevent redundant reprocessing, and ensure the reproducibility of the analysis.
+
+
+# 4 Modeling
+## 4.1 Cycle 1: Trend Analysis of Learner Retention
+
+## 4.2 Cycle 2: Hypothesis Testing for Completion Rate Decline
+
+# 5 Evaluation
+
+# 6 Deployment
+
+
+# References
 Alamri, A., Alshehri, M., Cristea, A., Pereira, F., Oliveira, E., Shi, L., … & Stewart, C. (2019). Predicting moocs dropout using only two easily obtainable features from the first week’s activities., 163-173. https://doi.org/10.1007/978-3-030-22244-4_20
