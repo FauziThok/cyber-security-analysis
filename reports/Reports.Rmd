@@ -3,12 +3,6 @@ title: "Diagnosing the Collapse of Completion Rates in the Cyber Security MOOC"
 author: "Fauzi ."
 date: "`r format(Sys.time(), '%B %d, %Y')`"
 output: 
-  pdf_document:
-    #toc: true
-    #toc_depth: 3
-    latex_engine: xelatex
-    keep_tex: true
-    fig_caption: true
   html_document:
     toc: true
     toc_depth: 4
@@ -16,8 +10,14 @@ output:
     theme: readable
     code_folding: hide
     df_print: paged
+  pdf_document:
+    #toc: true
+    #toc_depth: 3
+    latex_engine: xelatex
+    keep_tex: true
+    fig_caption: true
 abstract: |
-  This report investigates a significant drop in learner retention rates observed between the first run and subsequent runs of the Cyber Security MOOC. By analyzing enrolment and activity data from seven course runs, we determined that the decline was not caused by demographic shifts (as 89% of demographic data is missing). Instead, behavioral analysis reveals a structural change: the criteria for "Full Participation" became significantly stricter in later runs.
+  This report investigates a significant drop in learner retention rates observed between the first run and subsequent runs of the MOOC "Cyber Security: Safety at Home, Online, in Life". Utilizing the CRISP-DM methodology, the investigation was conducted in two cycles. Cycle 1 identified a critical performance anomaly: while the course maintains a strong global reach, the learner completion rate collapsed from ~12.5% in the pilot run to <5% in subsequent runs. Cycle 2 diagnosed the root cause of this decline. By analyzing enrolment and activity data from seven course runs, we determined that the decline was not caused by demographic shifts (as 89% of demographic data is missing). Instead, behavioral analysis reveals a structural change: the criteria for "Full Participation" became significantly stricter in later runs.
 header-includes:
   \renewcommand{\abstractname}{Executive Summary}
 ---
