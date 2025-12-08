@@ -1,6 +1,10 @@
 # Cyber Security MOOC Analysis
-### Author: Fauzi .
-### Date: 8 December 2025
+#### Author: Fauzi .
+#### Date: 8 December 2025
+
+---
+
+## Overview
 
 This project investigates a significant drop in learner retention rates observed between the first run and subsequent runs of the MOOC “Cyber Security: Safety at Home, Online, in Life”. Utilizing the CRISP-DM framework, the investigation was conducted in two cycles.
 
@@ -22,15 +26,15 @@ The primary objective of this analysis is to answer the following questions:
 
 You need **R**, the **`ProjectTemplate`**, and **`renv`** package installed.
 
-  1.  **Install R:** Download and install R from CRAN.
+1.  **Install R:** Download and install R from CRAN.
 
-  2.  **Install `ProjectTemplate`:** Open R or RStudio and run the following command:
+2.  **Install `ProjectTemplate`:** Open R or RStudio and run the following command:
 
     ```R
     install.packages("ProjectTemplate")
     ```
     
-  3.  **Install `renv`:** In R or RStudio and run the following command:
+3.  **Install `renv`:** In R or RStudio and run the following command:
 
     ```R
     install.packages("renv")
@@ -38,50 +42,52 @@ You need **R**, the **`ProjectTemplate`**, and **`renv`** package installed.
 
 ### 2. Setting Up the Environment
 
-  1.  **Clone the Repository**
+1.  **Clone the Repository**
 
     Open the terminal and run:
 
-    ```bash
-    git clone "https://github.com/FauziThok/cyber-security-analysis.git"
-    ```
+      ```bash
+      git clone "https://github.com/FauziThok/cyber-security-analysis.git"
+      ```
 
     **Note:** The GitHub repository will not be available until the project is marked.
-
+  
     Alternatively, extract the provided ZIP file to your desired location.
 
-  2. **Navigate to the Project Directory**
-
-    ```bash
-    cd cyber-security-analysis
-    ```
+2. **Navigate to the Project Directory**
+  
+    Change your working directory to the project folder. You can do this in the terminal or R console:
+    
+      ```bash
+      cd cyber-security-analysis
+      ```
 
     or
 
-    ```R
-    setwd("cyber-security-analysis")
-    ```  
+      ```R
+      setwd("cyber-security-analysis")
+      ```  
     
-  3. **Restore the Project Library**
+3. **Restore the Project Library**
 
     Open the console and run this command to initialize the project environment and restore the specific package versions defined in `renv.lock` file:
 
-    ```R
-    renv::init()
-    renv::restore()
-    ```
+      ```R
+      renv::init()
+      renv::restore()
+      ```
 
-  4.  **Load the Library and Project (*optional)** 
+4.  **Load the Library and Project (optional)** 
 
     **Note:** Manual loading is not required to reproduce the analysis if you are simply knitting the report.
 
     To manually load the project environment, including all libraries, cached data, and configurations, run the following commands in the R console:
 
-    ```R
-    # load the library and project
-    library(ProjectTemplate)
-    load.project()
-    ```
+      ```R
+      # load the library and project
+      library(ProjectTemplate)
+      load.project()
+      ```
 
     **Details:** The `load.project()` function will automatically load data from `data/`, restore cached objects from `cache/`, and import libraries specified in the `config/` directory.
     

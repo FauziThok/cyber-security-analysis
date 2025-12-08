@@ -352,14 +352,110 @@ display: none;
 </div>
 
 
-<div id="cyber-security-analysis" class="section level1">
-<h1>Cyber Security Analysis</h1>
-<p>This project investigates aspects of learner engagement and
-progression within the “Cyber Security: Safety at Home, Online, and in
-Life” MOOC developed by Newcastle University and provided by
-FutureLearn. The analysis uses best practices, including the CRISP-DM
-framework, to derive insights for the course provider.</p>
+<div id="cyber-security-mooc-analysis" class="section level1">
+<h1>Cyber Security MOOC Analysis</h1>
+<div id="author-fauzi-." class="section level4">
+<h4>Author: Fauzi .</h4>
+</div>
+<div id="date-8-december-2025" class="section level4">
+<h4>Date: 8 December 2025</h4>
 <hr />
+</div>
+<div id="overview" class="section level2">
+<h2>Overview</h2>
+<p>This project investigates a significant drop in learner retention
+rates observed between the first run and subsequent runs of the MOOC
+“Cyber Security: Safety at Home, Online, in Life”. Utilizing the
+CRISP-DM framework, the investigation was conducted in two cycles.</p>
+<hr />
+</div>
+<div id="business-question" class="section level2">
+<h2>Business Question</h2>
+<p>The primary objective of this analysis is to answer the following
+questions:</p>
+<ol style="list-style-type: decimal">
+<li><p>How have learner interest (volume) and retention rates evolved
+across the seven iterations of the course?</p></li>
+<li><p>What are the primary factors driving the observed changes in
+completion rate trends: learner characteristics or course
+structure?</p></li>
+</ol>
+<hr />
+</div>
+<div id="project-setup" class="section level2">
+<h2>Project Setup</h2>
+<div id="prerequisites" class="section level3">
+<h3>1. Prerequisites</h3>
+<p>You need <strong>R</strong>, the
+<strong><code>ProjectTemplate</code></strong>, and
+<strong><code>renv</code></strong> package installed.</p>
+<ol style="list-style-type: decimal">
+<li><p><strong>Install R:</strong> Download and install R from
+CRAN.</p></li>
+<li><p><strong>Install <code>ProjectTemplate</code>:</strong> Open R or
+RStudio and run the following command:</p>
+<pre class="r"><code>install.packages(&quot;ProjectTemplate&quot;)</code></pre></li>
+<li><p><strong>Install <code>renv</code>:</strong> In R or RStudio and
+run the following command:</p>
+<pre class="r"><code>install.packages(&quot;renv&quot;)</code></pre></li>
+</ol>
+</div>
+<div id="setting-up-the-environment" class="section level3">
+<h3>2. Setting Up the Environment</h3>
+<ol style="list-style-type: decimal">
+<li><p><strong>Clone the Repository</strong></p>
+<p>Open the terminal and run:</p>
+<pre class="bash"><code>git clone &quot;https://github.com/FauziThok/cyber-security-analysis.git&quot;</code></pre>
+<p><strong>Note:</strong> The GitHub repository will not be available
+until the project is marked.</p>
+<p>Alternatively, extract the provided ZIP file to your desired
+location.</p></li>
+<li><p><strong>Navigate to the Project Directory</strong></p>
+<p>Change your working directory to the project folder. You can do this
+in the terminal or R console:</p>
+<pre class="bash"><code>cd cyber-security-analysis</code></pre>
+<p>or</p>
+<pre class="r"><code>setwd(&quot;cyber-security-analysis&quot;)</code></pre></li>
+<li><p><strong>Restore the Project Library</strong></p>
+<p>Open the console and run this command to initialize the project
+environment and restore the specific package versions defined in
+<code>renv.lock</code> file:</p>
+<pre class="r"><code>renv::init()
+renv::restore()</code></pre></li>
+<li><p><strong>Load the Library and Project (optional)</strong></p>
+<p><strong>Note:</strong> Manual loading is not required to reproduce
+the analysis if you are simply knitting the report.</p>
+<p>To manually load the project environment, including all libraries,
+cached data, and configurations, run the following commands in the R
+console:</p>
+<pre class="r"><code># load the library and project
+library(ProjectTemplate)
+load.project()</code></pre>
+<p><strong>Details:</strong> The <code>load.project()</code> function
+will automatically load data from <code>data/</code>, restore cached
+objects from <code>cache/</code>, and import libraries specified in the
+<code>config/</code> directory.</p></li>
+</ol>
+<hr />
+</div>
+</div>
+<div id="project-execution" class="section level2">
+<h2>Project Execution</h2>
+<p>To reproduce the full analysis and generate the PDF report, follow
+these steps in RStudio:</p>
+<ol style="list-style-type: decimal">
+<li><p>Navigate to <code>reports/</code> directory.</p></li>
+<li><p>Open <code>cyber_security_analysis_report.Rmd</code> in
+RStudio.</p></li>
+<li><p>Ensure your R working directory is set to the
+<code>reports/</code> folder (or ensure the knitting root is configured
+correctly).</p></li>
+<li><p>Click the “<strong>Knit</strong>” button in the RStudio toolbar.
+This process will execute the analysis pipeline and generate a PDF
+output in the same directory.</p></li>
+</ol>
+<hr />
+</div>
 <div id="project-directory-structure" class="section level2">
 <h2>Project Directory Structure</h2>
 <p>The project directory is organized as follows:</p>
@@ -398,32 +494,62 @@ framework, to derive insights for the course provider.</p>
 <td align="left">Stores raw data files.</td>
 </tr>
 <tr class="odd">
-<td align="left"><code>graphs/</code></td>
-<td align="left">Subdirectory</td>
-<td align="left">Stores generated plots and visualizations.</td>
-</tr>
-<tr class="even">
 <td align="left"><code>munge/</code></td>
 <td align="left">Subdirectory</td>
 <td align="left">Contains R scripts for data cleaning, manipulation, and
 transformation (Munging).</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left"><code>renv/</code></td>
 <td align="left">Subdirectory</td>
 <td align="left">Contains files related to the <code>renv</code> package
 for managing R package versions.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left"><code>reports/</code></td>
 <td align="left">Subdirectory</td>
 <td align="left">Contains the R Markdown file used to create the final
 analysis report.</td>
 </tr>
+<tr class="even">
+<td align="left"><code>diagnostics/</code></td>
+<td align="left">Subdirectory</td>
+<td align="left">Currently unused.</td>
+</tr>
 <tr class="odd">
+<td align="left"><code>docs/</code></td>
+<td align="left">Subdirectory</td>
+<td align="left">Currently unused.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>graphs/</code></td>
+<td align="left">Subdirectory</td>
+<td align="left">Currently unused.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>lib/</code></td>
+<td align="left">Subdirectory</td>
+<td align="left">Currently unused.</td>
+</tr>
+<tr class="even">
+<td align="left"><code>logs/</code></td>
+<td align="left">Subdirectory</td>
+<td align="left">Currently unused.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>profiling/</code></td>
+<td align="left">Subdirectory</td>
+<td align="left">Currently unused.</td>
+</tr>
+<tr class="even">
 <td align="left"><code>src/</code></td>
 <td align="left">Subdirectory</td>
-<td align="left">Contains R scripts for data analysis and modeling.</td>
+<td align="left">Currently unused.</td>
+</tr>
+<tr class="odd">
+<td align="left"><code>tests/</code></td>
+<td align="left">Subdirectory</td>
+<td align="left">Currently unused.</td>
 </tr>
 <tr class="even">
 <td align="left"><strong><code>README.md</code></strong></td>
@@ -431,12 +557,12 @@ analysis report.</td>
 <td align="left">The main documentation file.</td>
 </tr>
 <tr class="odd">
-<td align="left"><strong><code>project.Rproj</code></strong></td>
+<td align="left"><strong><code>cyber-security-analysis.Rproj</code></strong></td>
 <td align="left">File</td>
 <td align="left">The RStudio project file.</td>
 </tr>
 <tr class="even">
-<td align="left"><strong><code>cyber-security-analysis.lock</code></strong></td>
+<td align="left"><strong><code>renv.lock</code></strong></td>
 <td align="left">File</td>
 <td align="left">Records the exact versions of every R package and
 dependencies used.</td>
@@ -449,104 +575,6 @@ via <code>git log</code>).</td>
 </tr>
 </tbody>
 </table>
-<hr />
-</div>
-<div id="project-setup" class="section level2">
-<h2>Project Setup</h2>
-<div id="prerequisites" class="section level3">
-<h3>1. Prerequisites</h3>
-<p>You need <strong>R</strong> and the
-<strong><code>ProjectTemplate</code></strong> package installed.</p>
-<ol style="list-style-type: decimal">
-<li><p><strong>Install R:</strong> Download and install R from
-CRAN.</p></li>
-<li><p><strong>Install <code>ProjectTemplate</code>:</strong> Open R or
-RStudio and run the following command:</p>
-<pre class="r"><code>install.packages(&quot;ProjectTemplate&quot;)</code></pre></li>
-</ol>
-</div>
-<div id="setting-up-the-environment" class="section level3">
-<h3>2. Setting Up the Environment</h3>
-<ol style="list-style-type: decimal">
-<li><p><strong>Clone the Repository</strong></p>
-<pre class="bash"><code>git clone &quot;https://github.com/FauziThok/cyber-security-analysis.git&quot;</code></pre>
-<p>or extract the provided ZIP file to your desired location.</p></li>
-<li><p><strong>Navigate to the Project Directory</strong></p>
-<pre class="bash"><code>cd cyber-security-analysis</code></pre></li>
-<li><p><strong>Restore the Project Library</strong></p>
-<p>Open RStudio (by clicking the .Rproj file) and run this command to
-install the required package versions from the renv.lock file:</p>
-<pre class="r"><code>renv::restore()</code></pre></li>
-<li><p><strong>Load the Library and Project</strong></p>
-<p>Open R or RStudio and run the following command to load the library
-and project, which automatically loads cached data and
-configurations:</p>
-<pre class="r"><code># load the library and project
-library(ProjectTemplate)
-load.project()</code></pre>
-<p><strong>Note:</strong> The <code>load.project()</code> function will
-automatically load data from <code>data/</code>, restore cached objects
-from <code>cache/</code>, and import libraries specified in the
-<code>config/</code> directory.</p></li>
-</ol>
-<hr />
-</div>
-</div>
-<div id="project-execution" class="section level2">
-<h2>Project Execution</h2>
-<p>The analysis is executed in two main stages: running the analysis
-scripts and generating the final report.</p>
-<div id="running-the-analysis" class="section level3">
-<h3>1. Running the Analysis</h3>
-<p>To reproduce the full analysis, you should execute the scripts in the
-<code>src/</code> directory.</p>
-<pre class="r"><code># Run the exploratory data analysis script
-source(&quot;src/eda.R&quot;)</code></pre>
-<p>This will execute all necessary data processing, analysis, and
-visualization steps, saving outputs to the appropriate directories
-(<code>graphs/</code> and <code>cache/</code>).</p>
-</div>
-<div id="generating-the-report" class="section level3">
-<h3>2. Generating the report</h3>
-<p>To generate the final report, knit the R Markdown file located in the
-<code>reports/</code> directory:</p>
-<ol style="list-style-type: decimal">
-<li><p>Open <code>reports/cyber_security_analysis_report.Rmd</code> in
-RStudio.</p></li>
-<li><p>Click the “Knit” button to generate the final analysis report in
-HTML or PDF format.</p></li>
-</ol>
-</div>
-<div id="key-scripts-and-outputs" class="section level3">
-<h3>3. Key Scripts and Outputs</h3>
-<table>
-<colgroup>
-<col width="33%" />
-<col width="33%" />
-<col width="33%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th align="left">Script Location</th>
-<th align="left">Description</th>
-<th align="left">Output Location</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="left"><code>munge/01-A.R</code></td>
-<td align="left">Cleans and pre-processes the raw data.</td>
-<td align="left">Saved to <code>cache/</code> (e.g.,
-<code>clean_data.RData</code>)</td>
-</tr>
-<tr class="even">
-<td align="left"><code>src/eda.R</code></td>
-<td align="left">Generates summary statistics and initial plots.</td>
-<td align="left">Saved to <code>graphs/</code></td>
-</tr>
-</tbody>
-</table>
-</div>
 </div>
 </div>
 
