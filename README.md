@@ -119,7 +119,7 @@ The project directory is organized as follows:
   | `data/` | Subdirectory | Stores raw data files. |
   | `munge/` | Subdirectory | Contains R scripts for data cleaning, manipulation, and transformation (Munging). |
   | `renv/` | Subdirectory | Contains files related to the `renv` package for managing R package versions. |
-  | `reports/` | Subdirectory | Contains the R Markdown file used to create the final analysis report. |
+  | `reports/` | Subdirectory | Contains the R Markdown file used to create the final analysis report and the knitted pdf. |
   | `diagnostics/` | Subdirectory | Currently unused. |
   | `docs/` | Subdirectory | Currently unused. |
   | `graphs/` | Subdirectory | Currently unused. |
