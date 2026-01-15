@@ -3,19 +3,19 @@ title: "Diagnosing the Collapse of Completion Rates in the Cyber Security MOOC"
 author: "Fauzi ."
 date: "`r format(Sys.time(), '%B %d, %Y')`"
 output: 
-  html_document:
-    toc: true
-    toc_depth: 4
-    toc_float: true
-    theme: readable
-    code_folding: hide
-    df_print: paged
   pdf_document:
     #toc: true
     #toc_depth: 3
     latex_engine: xelatex
     keep_tex: true
     fig_caption: true
+  html_document:
+    toc: true
+    toc_depth: 3
+    toc_float: true
+    theme: readable
+    code_folding: hide
+    df_print: paged
 abstract: |
   This report investigates a significant drop in learner retention rates observed between the first run and subsequent runs of the MOOC "Cyber Security: Safety at Home, Online, in Life". Utilizing the CRISP-DM methodology, the investigation was conducted in two cycles. Cycle 1 identified a critical performance anomaly: while the course maintains a strong global reach, the learner completion rate collapsed from ~12.5% in the pilot run to <5% in subsequent runs. Cycle 2 diagnosed the root cause of this decline. By analyzing enrolment and activity data from seven course runs, we determined that the decline was not caused by demographic shifts (as 89% of demographic data is missing). Instead, behavioral analysis reveals a structural change: the criteria for "Full Participation" became significantly stricter in later runs.
 header-includes:
@@ -35,6 +35,7 @@ library('ProjectTemplate')
 load.project()
 ```
 
+# CRISP-DM Cycle 1 
 
 # 1 Business Understanding
 
@@ -46,16 +47,15 @@ The course aimed to explore practical cyber security, including online personal 
 
 ## 1.2 Business Objective
 
-The objective of the data analysis presented in this report is to explore learner retention, engagement, and assessment data from the Cyber Security MOOC dataset over its seven iterations. The aim is to answer the following two business questions:
+The objective of the data analysis presented in this report is to explore learner retention, engagement, and assessment data from the Cyber Security MOOC dataset over its seven iterations. The aim is to answer the following business question:
 
-1. How have learner interest (volume) and retention rates evolved across the seven iterations of the course?
-2. What are the primary factors driving the observed changes in completion rate trends: learner characteristics or course structure?
+> **"How have enrollment and retention trends changed over seven course iterations, and are these changes driven by learner characteristics or course structure?"**
 
 Additionally, this report will discuss the methodology employed in this analysis, utilizing two cycles of the CRISP-DM framework. Additionally, it will address the challenges encountered during the data analysis process and suggest potential improvements for future work.
 
 ## 1.3 Business Success Criteria
 
-The success of this analysis would be measured by its ability to quantify the evolution of learner retention rates across the seven course runs, explicitly identifying the magnitude of any structural breaks in performance. Beyond trend identification, the project aims to conclusively diagnose the root cause of these shifts by systematically testing competing hypotheses to determine whether they are driven by exogenous factors (such as learner demographics and geolocation) or endogenous changes in course structure and assessment rigor.
+The success of this analysis would be measured by its ability to quantify the evolution of learner retention rates across the seven course runs, explicitly identifying the magnitude of any structural breaks in performance. Beyond trend identification, the project aims to conclusively diagnose the root cause of these shifts by systematically testing competing hypotheses to determine whether they are driven by external factors (such as learner demographics and geolocation) or internal changes in course structure and assessment rigor.
 
 
 # 2 Data Understanding 
@@ -121,7 +121,7 @@ data_availability_matrix <- tribble(
 # show the table
 knitr::kable(data_availability_matrix, 
              align = "l",
-             caption = "Data Availability Matrix across Course Runs (CS). Legend: [p] Present, [e] Empty/Header Only, [-] Missing.")
+             caption = "Data Availability Matrix across Course Runs (CS). Legend: [p] Present, [e] Empty/Header Only, and [-] Missing.")
 ```
 
 **Table 2** shows that enrolments, step activity, and question datasets were fully available across all seven runs, marked with the letter "p". Missing question response and team member datasets occurred in course runs 1 and 2. Additionally, courses 1 and 2 had empty datasets (header only) in the archetype survey, the leaving survey, and the weekly sentiment survey. Fully available datasets were only available for course runs 5, 6, and 7. Due to the inconsistent availability (missing and empty/header only) of files in early runs, team members, video stats, archetype survey, leaving survey, and weekly sentiment datasets were excluded from the primary analysis to maintain comparable metrics across the entire runs.
@@ -143,16 +143,16 @@ The analysis utilized a dataset aggregated from seven distinct runs of the Cyber
 
 1. Enrollment and demographic variables:
     - `learner_id`: A unique identifier for each participant.
-    - `course_id`: Specific course run identifier (CS1 – CS7).
+    - `course_id`: Specific course run identifier (`CS1` – `CS7`).
     - `enrolled_at`: Course registration timestamp.
     - `fully_participated_at`: Timestamp of full participation.
     - `detected_country`: The ISO code representing the learner's detected location.
-    - `gender`: The self-reported gender of the learner (male/female).
+    - `gender`: The self-reported gender of the learner (`male`/`female`).
     - `age_range`: Categorical variable representing the learner's age group.
     - `highest_education_level`: The highest academic qualification reported by the learner.
     - `employment_status`: The learner's current work status.
     - `employment_area`: The specific industry or sector of the learner's employment.
-    - `is_completer`: A boolean indicator (True/False) denoting if the learner completed the course. It was generated from the `fully_participated_at` column.
+    - `is_completer`: A boolean indicator (`TRUE`/`FALSE`) denoting if the learner completed the course. It was generated from the `fully_participated_at` column.
 2. Step activity variables:
     - `total_steps_completed`: The total count of learning steps finished by the learner throughout the course.
     - `week1_steps`: Number of steps completed during the first week, derived by counting unique `step` entries where `week_number` equals 1.
@@ -167,37 +167,461 @@ The raw dataset was distributed across seven course runs. To prepare the data fo
 
 ### 3.2.1 Data Aggregation
 
-The first step of data integration was to aggregate data from seven separate source files (CSV). An iterative loop was employed to load the enrollment, step activity, and question response logs for each run. During this process, a unique identifier (`course_id`) ranging from CS1 to CS7 was appended to each record to identify the specific course run. These individual datasets were then vertically concatenated to create three master dataframes: `df_enrolments_master`, `df_step_activity_master`, and `df_question_response_master`.
+The first step of data integration was to aggregate data from seven separate source files (CSV). An iterative loop was employed to load the enrollment, step activity, and question response logs for each run. During this process, a unique identifier (`course_id`) ranging from `CS1` to `CS7` was appended to each record to identify the specific course run. These individual datasets were then vertically concatenated to create three master dataframes: `df_enrolments_master`, `df_step_activity_master`, and `df_question_response_master`.
 
 ### 3.2.2 Data Cleaning
 
-The data cleaning process focused on ensuring consistency and handling missing information in the enrollment records. The `enrolled_at` and `fully_participated_at` variables were converted into standard date-time objects to facilitate temporal analysis. To address incomplete demographic data, missing values (NA) in categorical variables (`gender`, `age_range`, `highest_education_level`, `employment_status`, and `employment_area`) were imputed with the label "Unknown" rather than being dropped. Additionally, inconsistencies in the `detected_country` field (such as nulls or placeholder dashes "--") were standardized to "Unknown".
+The data cleaning process focused on ensuring consistency and handling missing information in the enrollment records. The `enrolled_at` and `fully_participated_at` variables were converted into standard date-time objects to facilitate temporal analysis. To address incomplete demographic data, missing values (`NA`) in categorical variables (`gender`, `age_range`, `highest_education_level`, `employment_status`, and `employment_area`) were imputed with the label `Unknown` rather than being dropped. Additionally, inconsistencies in the `detected_country` field (such as `NULL`s or placeholder dashes "`--`") were standardized to `Unknown`.
 
 ### 3.2.3 Feature Engineering
 
 New variables, as outlined in Section 3.1 (Data Selection), were derived from the raw logs to quantify learner behavior and performance:
 
 - Completion status: A boolean variable, `is_completer`, was generated based on the existence of a timestamp in the `fully_participated_at` column.
-
 - Activity metrics: Step activity logs were filtered to include only completed steps. These were then aggregated to calculate the `total_steps_completed` per learner. Additionally, step counts were broken down by week (`week1_steps`, `week2_steps`, `week3_steps`) to capture engagement trends over time.
-
-- Quiz performance: The raw question response data contained inconsistent indicators for correct answers (e.g., "True", "true", and boolean TRUE). These were standardized to a single boolean format. A `quiz_pass_rate` feature was then calculated by averaging the correctness of all attempts made by a learner.
+- Quiz performance: The raw question response data contained inconsistent indicators for correct answers (e.g., `True`, `true`, and boolean `TRUE`). These were standardized to a single boolean format. A `quiz_pass_rate` feature was then calculated by averaging the correctness of all attempts made by a learner.
 
 
 ### 3.2.4 Data Integration 
 
-The final stage of data processing involved merging the processed components into a unified analytical dataset (`df_final`). A left-join was utilized, using `learner_id` and `course_id` as the primary keys, with the enrollment data serving as the base table. This ensured that all enrolled learners were retained in the analysis, regardless of their activity level. Consequently, learners with no records in the step activity or quiz tables were assigned a value of 0 for step counts and specific metric fields to accurately reflect their lack of participation. Finally, `df_enrolments_master`, ` df_step_activity_master`, ` df_question_response_master`, and the final dataset (`df_final`) were cached locally to optimize the workflow, prevent redundant reprocessing, and ensure the reproducibility of the analysis.
+The final stage of data processing involved merging the processed components into a unified analytical dataset (`df_final`). A left-join was utilized, using `learner_id` and `course_id` as the primary keys, with the enrollment data serving as the base table. This ensured that all enrolled learners were retained in the analysis, regardless of their activity level. Consequently, learners with no records in the step activity or quiz tables were assigned a value of `0` for step counts and specific metric fields to accurately reflect their lack of participation. Finally, `df_enrolments_master`, ` df_step_activity_master`, ` df_question_response_master`, and the final dataset (`df_final`) were cached locally to optimize the workflow, prevent redundant reprocessing, and ensure the reproducibility of the analysis.
 
 
 # 4 Modeling
-## 4.1 Cycle 1: Trend Analysis of Learner Retention
 
-## 4.2 Cycle 2: Hypothesis Testing for Completion Rate Decline
+In the initial modeling, we analyzed the distribution of the target variable (`is_completer`) across all seven course runs to understand the baseline learner behavior. As shown in Figure 1, `CS1` was the largest (14,394 learners). Subsequent runs (`CS2`–`CS7`) show a stabilized intake volume, averaging between 2,000–6,000 learners per run. To assess performance quality, we normalized the counts into "Completion Rates" (Percentage of learners who successfully finished). Figure 2 reveals an anomaly, the baseline (`CS1`) achieved a completion rate of 12.53%. In contrast, performance dropped immediately in `CS2` to 0.51% and remained low at <4.20% across all subsequent runs.
+
+
+```{r stacked_bar_chart, echo=FALSE, message=FALSE, fig.cap="Stacked Bar Chart of Completers vs Non-Completers by Course Run.", fig.width=5.5, fig.height=4}
+# PLOT 1: Stacked Bar Chart of Completers vs Non-Completers by Course Run
+grouped_course_id = group_by(df_final, course_id)
+
+count_stats = summarise(grouped_course_id, 
+                        n_completers = sum(is_completer),
+                        n_non_completers = sum(!is_completer))
+
+df_stacked = pivot_longer(count_stats, 
+                          cols = starts_with("n_"), # select columns that start with "n_"
+                          names_to = "Status", 
+                          values_to = "Count")
+
+df_stacked$Status = factor(df_stacked$Status, 
+                           levels = c("n_completers", "n_non_completers"), 
+                           labels = c("Completer", "Non-Completer"))
+
+p1_grouped_completers = ggplot(df_stacked, aes(x = course_id, y = Count, fill = Status)) +
+  geom_bar(stat = "identity", position = "dodge", width = 0.7) + 
+  # add count labels
+  geom_text(aes(label = Count), 
+            position = position_dodge(width = 0.7),
+            vjust = -0.5, 
+            size = 3) +
+  # limit y-axis
+  scale_y_continuous(limits = c(0, 13500)) +
+  # custom color
+  scale_fill_manual(values = c("Completer" = "#43aa8b", "Non-Completer" = "#f94144")) +
+  # add labels and title
+  labs(title = "Total Learners by Completion Status",
+       x = "Course Run",
+       y = "Total Learners (Count)") +
+  theme_classic() +
+  # customize theme
+  theme(plot.title = element_text(hjust = 0.5, size = 12, face = "bold"),
+        axis.text.x = element_text(size = 8),
+        axis.text.y = element_text(size = 8),
+        axis.title.x = element_text(size = 10),
+        axis.title.y = element_text(size = 10))
+
+print(p1_grouped_completers)
+ggsave("graphs/p1-grouped-completers.png", plot = p1_grouped_completers, width = 8, height = 5)
+
+```
+
+```{r bar_chart2, echo=FALSE, message=FALSE, fig.cap="Bar Chart of Completion Rate for each Course Run.", fig.width=5.5, fig.height=4}
+# PLOT 2: Find Completion Rate for each Course Run 
+grouped_course_id = group_by(df_final, course_id)
+
+# Calculate Completion Rate
+completion_rates = summarise(grouped_course_id, 
+                            rate = mean(is_completer))        
+
+p2_completion_rates = ggplot(completion_rates, aes(x = course_id, y = rate, fill = course_id)) +
+  geom_bar(stat = "identity", linewidth = 0.5) +
+  geom_text(aes(label = scales::percent(rate, accuracy = 0.01)), vjust = -0.5, size = 3, color = "black") +
+  scale_fill_manual(values = c("#f94144", "#f3722c", "#f8961e", "#f9c74f", "#90be6d", "#43aa8b", "#577590")) +
+  scale_y_continuous(labels = percent_format(accuracy = 1), limits = c(0, 0.14)) +
+  labs(title = "Completion Rates by Course Run",
+       x = "Course Run", 
+       y = "Completion Rate (%)") +
+  theme_classic() +
+  theme(plot.title = element_text(hjust = 0.5, size = 12, face = "bold"), 
+        axis.text.x = element_text(size = 8),
+        axis.text.y = element_text(size = 8),
+        axis.title.x = element_text(size = 10),
+        axis.title.y = element_text(size = 10),
+        legend.position="none")
+
+print(p2_completion_rates)
+ggsave("graphs/p2-completion-rates.png", plot = p2_completion_rates, width = 6, height = 5)
+
+```
 
 # 5 Evaluation
 
+The evaluation of the course's historical performance focused on the Completion Rate, defined as the percentage of enrolled learners who successfully completed the course. `CS1` stands out with a completion rate of 12.53%, the highest among all runs. This likely reflects the initial enthusiasm for the newly launched course. There is a sharp decline in performance following the first run. `CS2` dropped to a 0.51% completion rate, and `CS3` remained low at 1.67%. While there was a minor recovery in `CS4` (4.16%), the rates dropped again in `CS5` (0.62%) and `CS6` (0.98%) before a slight increase in `CS7` (1.84%). This analysis shows that the dataset can be used to answer the research question. However, it does not show the changes caused by learner characteristics or course structure.
+
+# CRISP-DM Cycle 2
+
+# 1 Business Understanding
+
+After completing the initial CRISP-DM cycle, the business understanding remains the same. This analysis aims to evaluate how enrollment and retention trends evolved over seven MOOC iterations by determining whether shifts were caused by learner demographics or course structure.
+
+# 2 Data Understanding
+
+The initial CRISP-DM cycle confirmed that the data is of high quality and suitable for addressing the original research question. As a result, no additional exploratory data analysis is necessary, and the CRISP-DM process can continue.
+
+# 3 Data Preparation
+
+The data preparation steps from the first CRISP-DM cycle remain applicable for this second cycle. The previously processed dataset (`df_final`) will be reused for modeling without any further modifications.
+
+# 4 Modeling
+
+## 4.1 External Factors
+
+### 4.1.1 Geolocation Analysis
+
+We first tested the hypothesis that the learner base had fundamentally changed—for instance, shifting towards non-English speaking countries or a less experienced demographic profile. To detect geographical shifts, we analyzed the proportion of learners from the top 20 participating countries across all runs. 
+
+```{r geolocation_analysis, echo=FALSE, message=FALSE, fig.cap="Geolocation Analysis of Top 20 Countries by Course Run.", fig.width=7, fig.height=4}
+
+#PLOT3: Top 20 Countries Bar Chart
+
+# Drop Unknown Country
+df_known_country <- filter(df_final, detected_country != "Unknown")
+
+# Count Unknown Country
+unknown_count_country <- sum(df_final$detected_country == "Unknown")
+total_learners <- nrow(df_final)
+subtitle_text_country <- paste0("Unknown: ", unknown_count_country)
+
+# Calculate Counts per Country
+country_grouped <- group_by(df_known_country, detected_country)
+country_stats <- summarise(country_grouped,
+                           count = n())
+
+# Filter Top 20 Countries
+country_stats_top <- top_n(country_stats, 20, wt = count)
+
+# Change ISO2C to Country Name
+country_stats_top$country_label <- countrycode(country_stats_top$detected_country, 
+                                               origin = "iso2c", 
+                                               destination = "country.name")
+
+# Manual Fix for undetected countries
+country_stats_top <- mutate(country_stats_top,
+                            country_label = case_when(
+                              detected_country == "US" ~ "United States",
+                              detected_country == "GB" ~ "United Kingdom",
+                              TRUE ~ country_label
+                            )
+)
+
+p8_country_dist <- ggplot(country_stats_top, aes(x = reorder(country_label, count), y = count, fill = reorder(country_label, count))) +
+  geom_bar(stat = "identity", width = 0.7,) +
+  scale_fill_manual(values = c("#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#2B83BA"))+
+  geom_text(aes(label = count), hjust = -0.5, size = 2) +
+  scale_y_continuous(limits = c(0, 12000)) + 
+  
+  labs(title = "Detected Country Distribution (Top 20)",
+       subtitle = subtitle_text_country,
+       x = "Country Name", 
+       y = "Learners (Counts)") +
+  
+  theme_classic() +
+  theme(plot.title = element_text(hjust = 0.3, size = 8, face = "bold"), 
+        plot.subtitle = element_text(hjust = 0.3, size = 8),
+        axis.text.x = element_text(size = 6),
+        axis.text.y = element_text(size = 6),
+        axis.title.x = element_text(size = 8),
+        axis.title.y = element_text(size = 8),
+        legend.position="none") +
+  coord_flip()
+
+print(p8_country_dist)
+ggsave("graphs/p8_country_distribution_top20.png", plot = p8_country_dist, width = 8, height = 4)
+
+```
+
+### 4.1.2 Demographic Analysis
+
+We subsequently attempted to profile learners by Age, Gender, and Education. However, a data quality assessment revealed a critical barrier. Figure 5 illustrates that approximately 89% of demographic records are classified as "Unknown".
+
+```{r demographic_analysis, echo=FALSE, message=FALSE, fig.cap="Demographic Distribution of Gender, Age Range, Highest Education Level, and Employment Area.", fig.width=8, fig.height=5}
+
+# PLOT 3: Gender Distribution
+# Hitung berapa persen dari totallearner yang Unknown
+total_learners <- nrow(df_final)
+unknown_count_gender <- sum(df_final$gender == "Unknown")
+subtitle_text_gender <- paste0("Unknown: ", unknown_count_gender)
+
+
+# PREPARASI DATA
+# Filter (membuang) baris yang gendernya "Unknown"
+df_known_gender <- filter(df_final, gender != "Unknown")
+
+# 3. MENGHITUNG STATISTIK GENDER BERSIH (Relatif terhadap Known Population)
+gender_grouped <- group_by(df_known_gender, gender)
+
+# Hitung Count dan Persentase terhadap total data YANG DIKETAHUI SAJA
+gender_stats <- summarise(gender_grouped,
+                          count = n())
+
+# Urutkan kategori Male/Female agar lebih logis
+gender_stats$gender <- factor(gender_stats$gender, 
+                              levels = c("male", "female", "nonbinary", "other"))
+
+p3_gender_distribution <- ggplot(gender_stats, aes(x = gender, y = count, fill = gender)) +
+  
+  geom_col(width = 0.7) +
+  
+  # Label persentase di atas bar
+  geom_text(aes(label = count), vjust = -0.7, size = 2, color = "black") +
+  
+  # Skala Y dan Label
+  scale_y_continuous(limits = c(0, 2500)) +
+  
+  # Warna Kustom
+  scale_fill_manual(values = c("male" = "#e74c3c", "female" = "#577590", "nonbinary" = "#577590", "other" = "#577590")) +
+  
+  labs(
+    title = "Gender Distribution",
+    subtitle = subtitle_text_gender,
+    x = "Gender Category",
+    y = "Learners (Counts)"
+  ) +
+  theme_classic() +
+  theme(plot.title = element_text(hjust = 0.3, size = 9, face = "bold"), 
+        plot.subtitle = element_text(hjust = 0.3, size = 8),
+        axis.text.x = element_text(size = 6),
+        axis.text.y = element_text(size = 6),
+        axis.title.x = element_text(size = 8),
+        axis.title.y = element_text(size = 8),
+        legend.position="none")
+
+#print(p3_gender_distribution)
+#ggsave("graphs/p3-gender-distribution.png", plot = p3_gender_distribution, width = 3, height = 5)
+
+#===============================================================================
+
+# PLOT 4: Age Range Distribution
+# --- 1. PREPARASI DATA ---
+
+# Filter data untuk membuang kategori "Unknown"
+df_known_age <- filter(df_final, age_range != "Unknown")
+
+# Hitung jumlah total data yang dibuang (untuk subtitle)
+total_learners <- nrow(df_final)
+unknown_count_age <- sum(df_final$age_range == "Unknown")
+subtitle_text_age <- paste0("Unknown: ", unknown_count_age)
+
+# Hitung statistik persentase dari populasi yang diketahui
+age_grouped <- group_by(df_known_age, age_range)
+age_stats <- summarise(age_grouped,
+                       count = n())
+
+# Definisikan urutan kategori usia (PENTING untuk Bar Chart)
+age_order <- c("<18", "18-25", "26-35", "36-45", "46-55", "56-65", ">65")
+age_stats$age_range <- factor(age_stats$age_range, levels = age_order)
+
+
+# --- 2. PLOT BAR CHART ---
+
+p4_age_range <- ggplot(age_stats, aes(x = age_range, y = count , fill = age_range)) +
+  
+  geom_bar(stat = "identity", width = 0.7) +
+  scale_fill_manual(values = c("#577590", "#577590", "#f8961e", "#577590", "#577590", "#577590", "#577590")) +
+  # Label persentase di atas bar
+  geom_text(aes(label = count), hjust = -0.3, size = 2, color = "black") +
+  
+  # Skala Y dan Label
+  scale_y_continuous(limits = c(0, 1000)) +
+  
+  labs(title = "Age Distribution",
+       subtitle = subtitle_text_age,
+       x = "Age Range",
+       y = "Learners (Counts)") +
+  theme_classic() +
+  theme(plot.title = element_text(hjust = 0.3, size = 9, face = "bold"), 
+        plot.subtitle = element_text(hjust = 0.3, size = 8),
+        axis.text.x = element_text(size = 6),
+        axis.text.y = element_text(size = 6),
+        axis.title.x = element_text(size = 8),
+        axis.title.y = element_text(size = 8),
+        legend.position="none") +
+  coord_flip()
+
+#print(p4_age_range)
+#ggsave("graphs/p4-age-distribution.png", plot = p4_age_range, width = 4, height = 5)
+
+
+#===============================================================================
+
+
+# PLOT 5: Education Level Distribution
+# --- 1. PREPARASI DATA ---
+
+# Filter membuang Unknown
+df_known_edu <- filter(df_final, highest_education_level != "Unknown")
+
+# Hitung statistik Unknown untuk subtitle
+unknown_count_edu <- sum(df_final$highest_education_level == "Unknown")
+total_learners <- nrow(df_final)
+subtitle_text_edu <- paste0("Unknown: ", unknown_count_edu)
+
+# Hitung Statistik
+edu_grouped <- group_by(df_known_edu, highest_education_level)
+edu_stats <- summarise(edu_grouped,
+                       count = n())
+
+# --- PENTING: Mengurutkan Level Pendidikan (Ordinal) ---
+# Kita urutkan dari yang terendah ke tertinggi agar grafik enak dibaca
+edu_order <- c("less_than_secondary", 
+               "secondary", 
+               "apprenticeship", 
+               "tertiary", 
+               "professional", 
+               "university_degree", 
+               "university_masters", 
+               "university_doctorate")
+
+# Terapkan urutan factor
+edu_stats$highest_education_level <- factor(edu_stats$highest_education_level, levels = edu_order)
+
+
+# --- 2. PLOT HORIZONTAL BAR CHART ---
+
+p5_edu_distribution <- ggplot(edu_stats, aes(x = highest_education_level, y = count, fill = highest_education_level)) +
+  
+  geom_bar(stat = "identity", width = 0.7,) +
+  scale_fill_manual(values = c("#577590","#577590","#577590","#577590","#577590","#90be6d","#577590","#577590")) +
+  
+  # Label value di ujung bar
+  geom_text(aes(label = count), hjust = -0.3, size = 2) +
+  
+  # --- 1. RENAME LABEL KATEGORI DI SINI ---
+  scale_x_discrete(labels = c(
+    "less_than_secondary" = "< Secondary",
+    "secondary" = "Secondary",
+    "apprenticeship" = "Apprenticeship",
+    "tertiary" = "Tertiary",
+    "professional" = "Professional",
+    "university_degree" = "Bachelor's",
+    "university_masters" = "Master's",
+    "university_doctorate" = "PhD"
+  )) +
+  
+  # Skala & Label
+  scale_y_continuous(limits = c(0, 1950)) + # Tambah ruang di kanan
+  
+  labs(title = "Education Level Distribution",
+       subtitle = subtitle_text_edu,
+       x = "Highest Education Level", # Akan jadi sumbu Y karena di-flip
+       y = "Learners (Counts)") +
+  
+  theme_classic() +
+  theme(plot.title = element_text(hjust = 0.3, size = 9, face = "bold"), 
+        plot.subtitle = element_text(hjust = 0.3, size = 8),
+        axis.text.x = element_text(size = 6),
+        axis.text.y = element_text(size = 6),
+        axis.title.x = element_text(size = 8),
+        axis.title.y = element_text(size = 8),
+        legend.position="none") +
+  coord_flip()
+
+#print(p5_edu_distribution)
+#ggsave("graphs/p5-education-distribution.png", plot = p5_edu_distribution, width = 7, height = 5)
+
+
+#===============================================================================
+
+#PLOT 7: Employment Area Distribution
+# --- 1. PREPARASI DATA ---
+
+# Filter membuang Unknown
+df_known_area <- filter(df_final, employment_area != "Unknown")
+
+# Hitung statistik Unknown untuk subtitle
+unknown_count_area <- sum(df_final$employment_area == "Unknown")
+total_learners <- nrow(df_final)
+
+# Ubah subtitle jadi Top 10
+subtitle_text_area <- paste0("Unknown: ", unknown_count_area)
+
+# Hitung Statistik & Persentase
+area_grouped <- group_by(df_known_area, employment_area)
+area_stats <- summarise(area_grouped,
+                        count = n())
+
+# --- FILTER TOP 10
+area_stats_top <- top_n(area_stats, 10, wt = count)
+
+# Bersihkan Label (Title Case & Ganti Underscore)
+area_stats_top$employment_area_label <- str_to_title(str_replace_all(area_stats_top$employment_area, "_", " "))
+
+
+# --- 2. PLOT HORIZONTAL BAR CHART ---
+
+p7_area_distribution <- ggplot(area_stats_top, aes(x = reorder(employment_area_label, count), y = count, fill = reorder(employment_area_label, count))) +
+  
+  # Warna
+  geom_bar(stat = "identity", width = 0.7,) +
+  scale_fill_manual(values = c("#577590","#577590","#577590","#577590","#577590","#577590","#577590","#577590","#577590","#e23b3e")) +
+  
+  # Label Persentase
+  geom_text(aes(label = count), hjust = -0.3, size = 2) +
+  
+  # Skala & Label
+  scale_y_continuous(limits = c(0, 800)) + 
+  
+  labs(title = "Employment Area Distribution (Top 10)",
+       subtitle = subtitle_text_area,
+       x = "Employment Sector", 
+       y = "Learners (Counts)") +
+  
+  theme_classic() +
+  theme(plot.title = element_text(hjust = 0.3, size = 9, face = "bold"), 
+        plot.subtitle = element_text(hjust = 0.3, size = 8),
+        axis.text.x = element_text(size = 6),
+        axis.text.y = element_text(size = 6),
+        axis.title.x = element_text(size = 8),
+        axis.title.y = element_text(size = 8),
+        legend.position="none") +
+  coord_flip()
+
+#print(p7_area_distribution)
+#ggsave("graphs/p7_employment_area_distribution_top10.png", plot = p7_area_distribution, width = 8, height = 5)
+
+#===============================================================================
+
+p_join = ggarrange(p3_gender_distribution, p4_age_range, p5_edu_distribution, p7_area_distribution, widths = c(4, 6),
+                      labels = c("a", "b", "c", "d"),
+                      ncol = 2, nrow = 2)
+
+print(p_join)
+
+#ggsave("graphs/p_join.png", plot = p_cycle1, width = 8, height = 8)
+
+```
+
+
+
+# 5 Evaluation
+
+
 # 6 Deployment
 
+
+# 7 Conclusion
 
 # References
 Alamri, A., Alshehri, M., Cristea, A., Pereira, F., Oliveira, E., Shi, L., … & Stewart, C. (2019). Predicting moocs dropout using only two easily obtainable features from the first week’s activities., 163-173. https://doi.org/10.1007/978-3-030-22244-4_20
