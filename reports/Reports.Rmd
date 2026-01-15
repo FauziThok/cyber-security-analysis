@@ -17,7 +17,7 @@ output:
     code_folding: hide
     df_print: paged
 abstract: |
-  This report investigates a significant drop in learner retention rates observed between the first run and subsequent runs of the MOOC "Cyber Security: Safety at Home, Online, in Life". Utilizing the CRISP-DM methodology, the investigation was conducted in two cycles. Cycle 1 identified a critical performance anomaly: while the course maintains a strong global reach, the learner completion rate collapsed from ~12.5% in the pilot run to <5% in subsequent runs. Cycle 2 diagnosed the root cause of this decline. By analyzing enrolment and activity data from seven course runs, we determined that the decline was not caused by demographic shifts (as 89% of demographic data is missing). Instead, behavioral analysis reveals a structural change: the criteria for "Full Participation" became significantly stricter in later runs.
+  This report investigates a significant drop in learner retention rates observed between the first run and subsequent runs of the MOOC "Cyber Security: Safety at Home, Online, in Life". Utilizing the CRISP-DM methodology, the investigation was conducted in two cycles. Cycle 1 identified a critical performance anomaly, the learner completion rate dropped from 12.53% in the pilot run to 0.51% in subsequent runs. Cycle 2 diagnosed the root cause of this decline. By analyzing enrolment and activity data from seven course runs, we determined that the decline was not caused by demographic shifts (as 89% of demographic data is missing). Instead, behavioral analysis reveals a structural change: the criteria for "Full Participation" became significantly stricter in later runs.
 header-includes:
   \renewcommand{\abstractname}{Executive Summary}
 ---
@@ -356,43 +356,35 @@ ggsave("graphs/p8_country_distribution_top20.png", plot = p8_country_dist, width
 
 We subsequently attempted to profile learners by Age, Gender, and Education. However, a data quality assessment revealed a critical barrier. Figure 5 illustrates that approximately 89% of demographic records are classified as "Unknown".
 
-```{r demographic_analysis, echo=FALSE, message=FALSE, fig.cap="Demographic Distribution of Gender, Age Range, Highest Education Level, and Employment Area.", fig.width=8, fig.height=5}
+```{r demographic_analysis, echo=FALSE, message=FALSE, fig.cap="Demographic Distribution of (a) Gender, (b) Age Range, (c) Highest Education Level, and (d) Employment Area.", fig.width=8, fig.height=5}
 
-# PLOT 3: Gender Distribution
-# Hitung berapa persen dari totallearner yang Unknown
+# PLOT 4: Gender Distribution
+
+# Calculate Unknown for subtitle
 total_learners <- nrow(df_final)
 unknown_count_gender <- sum(df_final$gender == "Unknown")
 subtitle_text_gender <- paste0("Unknown: ", unknown_count_gender)
 
-
-# PREPARASI DATA
-# Filter (membuang) baris yang gendernya "Unknown"
+# Delete Unknown
 df_known_gender <- filter(df_final, gender != "Unknown")
 
-# 3. MENGHITUNG STATISTIK GENDER BERSIH (Relatif terhadap Known Population)
+# Grouped by Gender
 gender_grouped <- group_by(df_known_gender, gender)
 
-# Hitung Count dan Persentase terhadap total data YANG DIKETAHUI SAJA
+# Summarise
 gender_stats <- summarise(gender_grouped,
                           count = n())
 
-# Urutkan kategori Male/Female agar lebih logis
+# Sort Gender
 gender_stats$gender <- factor(gender_stats$gender, 
                               levels = c("male", "female", "nonbinary", "other"))
 
-p3_gender_distribution <- ggplot(gender_stats, aes(x = gender, y = count, fill = gender)) +
-  
+# Plot Bar Chart
+p4_gender_distribution <- ggplot(gender_stats, aes(x = gender, y = count, fill = gender)) +
   geom_col(width = 0.7) +
-  
-  # Label persentase di atas bar
   geom_text(aes(label = count), vjust = -0.7, size = 2, color = "black") +
-  
-  # Skala Y dan Label
   scale_y_continuous(limits = c(0, 2500)) +
-  
-  # Warna Kustom
   scale_fill_manual(values = c("male" = "#e74c3c", "female" = "#577590", "nonbinary" = "#577590", "other" = "#577590")) +
-  
   labs(
     title = "Gender Distribution",
     subtitle = subtitle_text_gender,
@@ -408,44 +400,35 @@ p3_gender_distribution <- ggplot(gender_stats, aes(x = gender, y = count, fill =
         axis.title.y = element_text(size = 8),
         legend.position="none")
 
-#print(p3_gender_distribution)
-#ggsave("graphs/p3-gender-distribution.png", plot = p3_gender_distribution, width = 3, height = 5)
-
 #===============================================================================
 
-# PLOT 4: Age Range Distribution
-# --- 1. PREPARASI DATA ---
+# PLOT 5: Age Range Distribution
 
-# Filter data untuk membuang kategori "Unknown"
-df_known_age <- filter(df_final, age_range != "Unknown")
-
-# Hitung jumlah total data yang dibuang (untuk subtitle)
+# Calculate Unknown for subtitle
 total_learners <- nrow(df_final)
 unknown_count_age <- sum(df_final$age_range == "Unknown")
 subtitle_text_age <- paste0("Unknown: ", unknown_count_age)
 
-# Hitung statistik persentase dari populasi yang diketahui
+# Delete Unknown
+df_known_age <- filter(df_final, age_range != "Unknown")
+
+# Grouped by Age Range
 age_grouped <- group_by(df_known_age, age_range)
+
+# Summarise
 age_stats <- summarise(age_grouped,
                        count = n())
 
-# Definisikan urutan kategori usia (PENTING untuk Bar Chart)
+# Sort Age Range
 age_order <- c("<18", "18-25", "26-35", "36-45", "46-55", "56-65", ">65")
 age_stats$age_range <- factor(age_stats$age_range, levels = age_order)
 
-
-# --- 2. PLOT BAR CHART ---
-
-p4_age_range <- ggplot(age_stats, aes(x = age_range, y = count , fill = age_range)) +
-  
+# Plot Bar Chart
+p5_age_range <- ggplot(age_stats, aes(x = age_range, y = count , fill = age_range)) +
   geom_bar(stat = "identity", width = 0.7) +
   scale_fill_manual(values = c("#577590", "#577590", "#f8961e", "#577590", "#577590", "#577590", "#577590")) +
-  # Label persentase di atas bar
   geom_text(aes(label = count), hjust = -0.3, size = 2, color = "black") +
-  
-  # Skala Y dan Label
   scale_y_continuous(limits = c(0, 1000)) +
-  
   labs(title = "Age Distribution",
        subtitle = subtitle_text_age,
        x = "Age Range",
@@ -460,31 +443,26 @@ p4_age_range <- ggplot(age_stats, aes(x = age_range, y = count , fill = age_rang
         legend.position="none") +
   coord_flip()
 
-#print(p4_age_range)
-#ggsave("graphs/p4-age-distribution.png", plot = p4_age_range, width = 4, height = 5)
-
-
 #===============================================================================
 
+# PLOT 6: Education Level Distribution
 
-# PLOT 5: Education Level Distribution
-# --- 1. PREPARASI DATA ---
-
-# Filter membuang Unknown
-df_known_edu <- filter(df_final, highest_education_level != "Unknown")
-
-# Hitung statistik Unknown untuk subtitle
+# Calculate Unknown for subtitle
 unknown_count_edu <- sum(df_final$highest_education_level == "Unknown")
 total_learners <- nrow(df_final)
 subtitle_text_edu <- paste0("Unknown: ", unknown_count_edu)
 
-# Hitung Statistik
+# Delete Unknown
+df_known_edu <- filter(df_final, highest_education_level != "Unknown")
+
+# Grouped by Education Level
 edu_grouped <- group_by(df_known_edu, highest_education_level)
+
+# Summarise
 edu_stats <- summarise(edu_grouped,
                        count = n())
 
-# --- PENTING: Mengurutkan Level Pendidikan (Ordinal) ---
-# Kita urutkan dari yang terendah ke tertinggi agar grafik enak dibaca
+# Sort Education Level
 edu_order <- c("less_than_secondary", 
                "secondary", 
                "apprenticeship", 
@@ -494,21 +472,13 @@ edu_order <- c("less_than_secondary",
                "university_masters", 
                "university_doctorate")
 
-# Terapkan urutan factor
 edu_stats$highest_education_level <- factor(edu_stats$highest_education_level, levels = edu_order)
 
-
-# --- 2. PLOT HORIZONTAL BAR CHART ---
-
-p5_edu_distribution <- ggplot(edu_stats, aes(x = highest_education_level, y = count, fill = highest_education_level)) +
-  
+# Plot Bar Chart
+p6_edu_distribution <- ggplot(edu_stats, aes(x = highest_education_level, y = count, fill = highest_education_level)) +
   geom_bar(stat = "identity", width = 0.7,) +
   scale_fill_manual(values = c("#577590","#577590","#577590","#577590","#577590","#90be6d","#577590","#577590")) +
-  
-  # Label value di ujung bar
   geom_text(aes(label = count), hjust = -0.3, size = 2) +
-  
-  # --- 1. RENAME LABEL KATEGORI DI SINI ---
   scale_x_discrete(labels = c(
     "less_than_secondary" = "< Secondary",
     "secondary" = "Secondary",
@@ -519,15 +489,11 @@ p5_edu_distribution <- ggplot(edu_stats, aes(x = highest_education_level, y = co
     "university_masters" = "Master's",
     "university_doctorate" = "PhD"
   )) +
-  
-  # Skala & Label
-  scale_y_continuous(limits = c(0, 1950)) + # Tambah ruang di kanan
-  
+  scale_y_continuous(limits = c(0, 1950)) +
   labs(title = "Education Level Distribution",
        subtitle = subtitle_text_edu,
-       x = "Highest Education Level", # Akan jadi sumbu Y karena di-flip
+       x = "Highest Education Level",
        y = "Learners (Counts)") +
-  
   theme_classic() +
   theme(plot.title = element_text(hjust = 0.3, size = 9, face = "bold"), 
         plot.subtitle = element_text(hjust = 0.3, size = 8),
@@ -538,49 +504,38 @@ p5_edu_distribution <- ggplot(edu_stats, aes(x = highest_education_level, y = co
         legend.position="none") +
   coord_flip()
 
-#print(p5_edu_distribution)
-#ggsave("graphs/p5-education-distribution.png", plot = p5_edu_distribution, width = 7, height = 5)
-
-
 #===============================================================================
 
 #PLOT 7: Employment Area Distribution
-# --- 1. PREPARASI DATA ---
 
-# Filter membuang Unknown
-df_known_area <- filter(df_final, employment_area != "Unknown")
-
-# Hitung statistik Unknown untuk subtitle
+# Calculate Unknown for subtitle
 unknown_count_area <- sum(df_final$employment_area == "Unknown")
 total_learners <- nrow(df_final)
 
-# Ubah subtitle jadi Top 10
+# Delete Unknown
+df_known_area <- filter(df_final, employment_area != "Unknown")
+
+# Initial Subtitle
 subtitle_text_area <- paste0("Unknown: ", unknown_count_area)
 
-# Hitung Statistik & Persentase
+# Grouped by Employment Area
 area_grouped <- group_by(df_known_area, employment_area)
+
+# Summarise
 area_stats <- summarise(area_grouped,
                         count = n())
 
-# --- FILTER TOP 10
+# Filter Top 10 Employment Area
 area_stats_top <- top_n(area_stats, 10, wt = count)
 
-# Bersihkan Label (Title Case & Ganti Underscore)
+# Clean Employment Area Labels
 area_stats_top$employment_area_label <- str_to_title(str_replace_all(area_stats_top$employment_area, "_", " "))
 
-
-# --- 2. PLOT HORIZONTAL BAR CHART ---
-
+# Plot Bar Chart
 p7_area_distribution <- ggplot(area_stats_top, aes(x = reorder(employment_area_label, count), y = count, fill = reorder(employment_area_label, count))) +
-  
-  # Warna
   geom_bar(stat = "identity", width = 0.7,) +
   scale_fill_manual(values = c("#577590","#577590","#577590","#577590","#577590","#577590","#577590","#577590","#577590","#e23b3e")) +
-  
-  # Label Persentase
   geom_text(aes(label = count), hjust = -0.3, size = 2) +
-  
-  # Skala & Label
   scale_y_continuous(limits = c(0, 800)) + 
   
   labs(title = "Employment Area Distribution (Top 10)",
@@ -598,30 +553,131 @@ p7_area_distribution <- ggplot(area_stats_top, aes(x = reorder(employment_area_l
         legend.position="none") +
   coord_flip()
 
-#print(p7_area_distribution)
-#ggsave("graphs/p7_employment_area_distribution_top10.png", plot = p7_area_distribution, width = 8, height = 5)
-
 #===============================================================================
 
-p_join = ggarrange(p3_gender_distribution, p4_age_range, p5_edu_distribution, p7_area_distribution, widths = c(4, 6),
-                      labels = c("a", "b", "c", "d"),
-                      ncol = 2, nrow = 2)
+p_demo_join = ggarrange(p4_gender_distribution, p5_age_range, p6_edu_distribution, p7_area_distribution, widths = c(4, 6),
+                        labels = c("a", "b", "c", "d"),
+                        ncol = 2, nrow = 2)
 
-print(p_join)
-
-#ggsave("graphs/p_join.png", plot = p_cycle1, width = 8, height = 8)
+print(p_demo_join)
+ggsave("graphs/p_demo_join.png", plot = p_demo_join, width = 8, height = 8)
 
 ```
 
+## 4.2 Internal Factors
 
+We shifted to analyzing learner's behavior to detect changes in the course's "Pass Criteria". We analyzed the distribution of Total Steps Completed exclusively for successful learners (Completers). A line chart was used to visualize trends across the three weeks of the course for each run. Furthermore, we examined the academic standard required to pass by analyzing the Quiz Pass Rate. A box plot was used to provide better insight into the distribution of quiz performance among completers across all runs.
+
+```{r line_chart_steps_completed, echo=FALSE, message=FALSE, fig.cap="Line Chart of Average Steps Completed by Completers across Course Runs.", fig.width=5.5, fig.height=4}
+# PLOT 8: Line Chart of Average Steps Completed by Completers across Course Runs
+
+# Langkah A: Grouping
+grouped_df <- group_by(df_final, course_id)
+
+# Langkah B: Summarise (Hitung Rata-rata per Minggu)
+summary_df <- summarise(grouped_df,
+                        Week_1 = mean(week1_steps, na.rm = TRUE),
+                        Week_2 = mean(week2_steps, na.rm = TRUE),
+                        Week_3 = mean(week3_steps, na.rm = TRUE),
+                        .groups = "drop"
+)
+
+# Langkah C: Pivot Longer (Ubah jadi memanjang ke bawah)
+plot_data_long <- pivot_longer(summary_df,
+                               cols = starts_with("Week_"), 
+                               names_to = "Week_Label", 
+                               values_to = "Avg_Steps"
+)
+
+# Langkah D: Mutate (Bikin kolom angka 1, 2, 3 untuk sumbu X)
+plot_data_weekly <- mutate(plot_data_long,
+                           Week_Num = as.numeric(str_replace(Week_Label, "Week_", ""))
+)
+
+
+# --- 2. BUAT LINE CHART ---
+
+p_weekly_trend <- ggplot(plot_data_weekly, aes(x = Week_Num, y = Avg_Steps, color = course_id, group = course_id)) +
+  
+  # Garis dan Titik
+  geom_line(size = 1) +
+  geom_point(size = 3) +
+  
+  # Skala Sumbu X
+  scale_x_continuous(breaks = c(1, 2, 3), labels = c("Week 1", "Week 2", "Week 3")) +
+  
+  # Warna (Pakai Turbo biar kontras beda tiap garisnya)
+  scale_color_manual(values = c("#f94144", "#f3722c", "#f8961e", "#f9c74f", "#90be6d", "#43aa8b", "#577590")) +
+   
+  # Label
+  labs(
+    title = "Weekly Engagement Trend",
+    subtitle = "Average steps completed per learner (Weeks 1-3)",
+    x = "", 
+    y = "Average Steps Completed",
+    color = "Course Run"
+  ) +
+  
+  theme_classic() +
+  theme(plot.title = element_text(hjust = 0.5, size = 12, face = "bold"), 
+        plot.subtitle = element_text(hjust = 0.5, size = 10),
+        axis.text.x = element_text(size = 8),
+        axis.text.y = element_text(size = 8),
+        axis.title.x = element_text(size = 10),
+        axis.title.y = element_text(size = 10)
+        )
+
+# Simpan & Tampilkan
+ggsave("graphs/p_weekly_trend.png", plot = p_weekly_trend, width = 8, height = 5)
+print(p_weekly_trend)
+
+```
+
+```{r box_plot_quiz_pass_rate, echo=FALSE, message=FALSE, fig.cap="Box Plot of Quiz Pass Rate by Completers across Course Runs.", fig.width=5.5, fig.height=4}
+
+# --- PLOT 3B: CYCLE 3 (Param 2 - Quiz Rigor) ---
+
+df_completers <- filter(df_final, is_completer == TRUE)
+df_completers_quiz <- filter(df_completers, !is.na(quiz_pass_rate))
+#get minimum quiz pass rate across all course runs
+df_completers_2_7 <- filter(df_completers_quiz, course_id != "CS1")
+min_quiz2_7_pass_rate <- min(df_completers_2_7$quiz_pass_rate)
+#min_quiz2_7_pass_rate
+
+p3b_quiz <- ggplot(df_completers_quiz, aes(x = course_id, y = quiz_pass_rate, fill = course_id)) +
+  geom_boxplot(coef = Inf, width = 0.7) + # coef=Inf for Min-Max whiskers
+  scale_fill_manual(values = c("#f94144", "#f3722c", "#f8961e", "#f9c74f", "#90be6d", "#43aa8b", "#577590")) +
+  geom_hline(yintercept = round(min_quiz2_7_pass_rate, 3), linetype = "dotted", color = "red", size = 1) +
+  labs(title = "Cycle 3 (Param 2): Assessment Rigor (Full Range)", 
+       subtitle = "Run 1 allowed score 0.0; Later runs enforce minimum threshold",
+       x = "Course Run", y = "Avg Quiz Score (0-1)") +
+  theme_classic() +
+  theme(plot.title = element_text(hjust = 0.5, size = 12, face = "bold"), 
+        plot.subtitle = element_text(hjust = 0.5, size = 10),
+        axis.text.x = element_text(size = 8),
+        axis.text.y = element_text(size = 8),
+        axis.title.x = element_text(size = 10),
+        axis.title.y = element_text(size = 10),
+        legend.position="none")
+print(p3b_quiz)
+ggsave("graphs/p3b_quiz.png", plot = p3b_quiz, width = 8, height = 5)
+
+```
 
 # 5 Evaluation
 
+As shown in Figure 3, the composition of the learner base has remained remarkably stable. The United Kingdom (UK), India, and United States (USA) consistently dominate the cohort across all seven runs. The UK and USA are known as English speaking countries. India is known as a country with 93 percent of students and 83 percent of employees actively engaging with the technology (Deloitte, 2024). There is no evidence of non-English speaking countries or a less experienced demographic profile that could explain the six-fold drop in retention. Figure 4 illustrates that approximately 89% of demographic data are classified as "Unknown." Because so much data is missing, it is not possible to create reliable demographic profiles. Therefore, we reject the external factor hypothesis based on insufficient evidence and the observed stability of geolocation data.
+
+Figure 5 illustrates the average number of steps completed per learner across the three-week duration of the course for all seven runs. Learners in `CS1` and `CS2` have similar pattern, started with lower average activity in Week 1 (~4 steps), rised to peak activity in Week 2 (reaching ~6 to ~7 steps), and then dropped in Week 3. However, the subsequent runs (`CS3`, `CS4`, `CS5`, `CS6`, `CS7`) display a consistent downward trend from the very beginning. This points to a potential issue with course structure, perhaps the Week 3 content is too difficult, or learners simply lose motivation near the end. Figure 6 reveals a policy change. In Run 1, the lower whisker extends to 0.0, confirming that learners could pass simply by participating, regardless of correctness. In Runs 2–7, a hard "floor" appears (min score > ~0.25). Learners must now achieve a minimum score to pass, filtering out passive participants.
 
 # 6 Deployment
 
+The insights derived from this analysis will be compiled into a report. The report will detail the findings regarding the significant drop in completion rates after the first course run, emphasizing the stability of the learner base and the impact of changes in course structure and assessment policies. The analysis code and processed datasets will be archived for future reference and potential reanalysis as new data becomes available.
 
 # 7 Conclusion
 
 # References
+
 Alamri, A., Alshehri, M., Cristea, A., Pereira, F., Oliveira, E., Shi, L., … & Stewart, C. (2019). Predicting moocs dropout using only two easily obtainable features from the first week’s activities., 163-173. https://doi.org/10.1007/978-3-030-22244-4_20
+
+Deloitte. (2024, May 13). Generative AI in Asia Pacific: Young employees lead as employers play catch‑up. Deloitte Insights. https://www.deloitte.com/us/en/insights/topics/emerging-technologies/generative-ai-adoption-asia-pacific-region.html
