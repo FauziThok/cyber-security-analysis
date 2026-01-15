@@ -1,3 +1,225 @@
+commit 0953f2bd14675e36a64bc0e9b7a5615b02297d18
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Thu Jan 15 22:20:50 2026 +0000
+
+    figure latex for report
+
+commit a6e0a29204611abd8232f673815246ddd427d03d
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Thu Jan 15 22:20:23 2026 +0000
+
+    figure-latex for report
+
+commit 01d72b14dbce5742d7b52310f3ad54361f254198
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Thu Jan 15 22:18:18 2026 +0000
+
+    create html report
+
+commit 3e211ef6e82f79b7f59adad340a0ad70435df7cf
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Thu Jan 15 22:18:03 2026 +0000
+
+    create pdf report
+
+commit 77838fc8ed9ff2635d04a8424610661551318623
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Thu Jan 15 22:16:06 2026 +0000
+
+    finish the report for 2 cycle of CRISP-DM
+
+commit 96e7ccb60cfe195a97056a31ae87322981143b1d
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Thu Jan 15 22:15:20 2026 +0000
+
+    update readme.md file
+
+commit 6c4d69bddaac2e6570a3554221d49f8c53fa83e9
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Thu Jan 15 22:14:46 2026 +0000
+
+    update graphs
+
+commit 4e80f1e92d148aeb72467641419703ccc07b0f5a
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Thu Jan 15 20:27:29 2026 +0000
+
+    finish the cycle 2 of CRISP-DM in evaluation
+
+commit 148312920d4ab9cfe9b1e23444a9fe1a78dac416
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Thu Jan 15 19:04:39 2026 +0000
+
+    finish cycle 1, continue to cycle 2 in modeling section
+
+commit ea39612ffff43f38f22e2ce6d42d27bac4a2d5c9
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Mon Dec 8 22:27:04 2025 +0000
+
+    update the description of reports/ dir
+
+commit e4eb459cba310b6653f10ab51a53857f444b02ad
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Mon Dec 8 22:08:07 2025 +0000
+
+    complete the README.md and README.html
+
+commit 94bfeb09e58ae63942ff7d57d7d6679056e28172
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Mon Dec 8 21:51:18 2025 +0000
+
+    update the README.md
+
+commit 6e2600653cc4e4fc12683a54be041dd23d9bc74f
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Sat Dec 6 17:35:36 2025 +0000
+
+    refine the executive summary draft
+
+commit 0a9334b9185a97d1487a162ea47da84d4c5455ea
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Sat Dec 6 17:08:55 2025 +0000
+
+    knit when 50% complete (1-3 section)
+
+commit f4b7d9ed7763046f56cf0fc873e727aa82e4c099
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Sat Dec 6 17:05:07 2025 +0000
+
+    complete [3] data preparation section
+
+commit 3b4e9341d530899c43e59f3d00413a5d9f9b62d7
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Sat Dec 6 00:27:18 2025 +0000
+
+    complete [3.1] data selection in data preparation section
+
+commit b44624919e82eb228c36779afaa973bfdac6a792
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Fri Dec 5 22:27:38 2025 +0000
+
+    complete [2.2] data quality assessment
+
+commit 060f83e9cb7a09f9bbb6527e701aa1e9df9dbc6c
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Fri Dec 5 10:10:17 2025 +0000
+
+    split [1.1] background into 2 paragraphs and fix [2.1] data description
+
+commit 24422732983e94679beb65f122a534a010452353
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Fri Dec 5 00:36:46 2025 +0000
+
+    complete the [1] business understanding part
+
+commit 631959402ac9ad5762ac287ef07694f4af55cbf9
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Fri Dec 5 00:34:22 2025 +0000
+
+    add knitr library
+
+commit 2d4388e46495ea94c37ddf1530d332babe52c405
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Fri Dec 5 00:33:52 2025 +0000
+
+    change assignment operators
+
+commit 054606149dd7d142c3d2743c9c542b88766a7d93
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Tue Dec 2 00:13:45 2025 +0000
+
+    remove data and cache from repo
+
+commit 59bd02bf9bf7f5756e9bf6f75a08391b6236ebd7
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Tue Dec 2 00:04:46 2025 +0000
+
+    add data/ and cache/ in .gitignore
+
+commit 04afbe85700256169b5b96ad72329a0f7a495112
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Mon Dec 1 00:48:33 2025 +0000
+
+    create output graph files
+
+commit a31bb0e0cccea330d40f09df3765630a36797ecc
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Mon Dec 1 00:47:38 2025 +0000
+
+    add libraries in global.dcf
+
+commit d7035a81ae7029c616bc8aac6dd70db2d640a87e
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Fri Nov 28 23:31:47 2025 +0000
+
+    add week 2 and 3 steps
+
+commit 4cd164a8b288d690ed249b6d7b7446efb7e8ae2f
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Fri Nov 28 23:25:22 2025 +0000
+
+    update final dataframe
+
+commit f2f3612c999092764e476a24251b1fb4a5926ba6
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Fri Nov 28 23:25:00 2025 +0000
+
+    select employment area and status columns
+
+commit 9971da1a1d970d972bb0ba71fe25f39a330e6ca1
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Fri Nov 28 23:18:57 2025 +0000
+
+    rename 01-A.R -> 01-Preprocessing.R
+
+commit 7b36013b12deaa7daee8a66de710c7e758ae22f3
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Fri Nov 28 23:16:37 2025 +0000
+
+    add header in 01-A.R
+
+commit d189ba389725f7f76fce406a5e74c55f03c3c39d
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Fri Nov 28 23:04:02 2025 +0000
+
+    finish the preprocessing script in munge
+
+commit 5168c0dd70934747b7c6fd3a969c85068d05790a
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Fri Nov 28 23:03:03 2025 +0000
+
+    add final data frame cache
+
+commit aa82117659dca0dd0fe54bdfbf9ae451215f0931
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Fri Nov 28 23:02:36 2025 +0000
+
+    add question response caches
+
+commit b9133d46825271147c79013f804acd8ed5abfb25
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Fri Nov 28 23:02:20 2025 +0000
+
+    add step activity caches
+
+commit aa3a7d3782b2db8a24145ac7195c468822bfe9aa
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Fri Nov 28 23:01:42 2025 +0000
+
+    add enrolments caches
+
+commit fe6f1535bc7f8ff4555e364858bb795e64d67ae8
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Fri Nov 28 22:59:44 2025 +0000
+
+    set data_loading to False
+
+commit bdd34911522a003cabe4be21e243569b4cb0baa0
+Author: Fauzi <fauzi2@ncl.ac.uk>
+Date:   Wed Nov 19 03:16:18 2025 +0000
+
+    generate initial GitLog.txt
+
 commit d4f513ed7f90c926b09816581a498e490c2359b4
 Author: Fauzi <fauzi2@ncl.ac.uk>
 Date:   Wed Nov 19 03:11:50 2025 +0000
