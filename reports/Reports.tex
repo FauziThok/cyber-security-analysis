@@ -71,14 +71,14 @@
 \urlstyle{same}
 \hypersetup{
   pdftitle={Diagnosing the Collapse of Completion Rates in the Cyber Security MOOC},
-  pdfauthor={Fauzi .},
+  pdfauthor={Fauzi . (250286733)},
   hidelinks,
   pdfcreator={LaTeX via pandoc}}
 
 \title{Diagnosing the Collapse of Completion Rates in the Cyber Security
 MOOC}
-\author{Fauzi .}
-\date{December 06, 2025}
+\author{Fauzi . (250286733)}
+\date{January 15, 2026}
 
 \begin{document}
 \maketitle
@@ -87,16 +87,16 @@ This report investigates a significant drop in learner retention rates
 observed between the first run and subsequent runs of the MOOC ``Cyber
 Security: Safety at Home, Online, in Life''. Utilizing the CRISP-DM
 methodology, the investigation was conducted in two cycles. Cycle 1
-identified a critical performance anomaly: while the course maintains a
-strong global reach, the learner completion rate collapsed from
-\textasciitilde12.5\% in the pilot run to \textless5\% in subsequent
-runs. Cycle 2 diagnosed the root cause of this decline. By analyzing
-enrolment and activity data from seven course runs, we determined that
-the decline was not caused by demographic shifts (as 89\% of demographic
-data is missing). Instead, behavioral analysis reveals a structural
-change: the criteria for ``Full Participation'' became significantly
-stricter in later runs.
+identified a critical performance anomaly, the learner completion rate
+dropped from 12.53\% in the pilot run to 0.51\% in subsequent runs.
+Cycle 2 diagnosed the root cause of this decline. By analyzing enrolment
+and activity data from seven course runs, we determined that the decline
+was not caused by demographic shifts (as 89\% of demographic data is
+missing). Instead, behavioral analysis reveals a structural change, the
+criteria for ``Full Participation'' became stricter in later runs.
 \end{abstract}
+
+\section{CRISP-DM Cycle 1}\label{crisp-dm-cycle-1}
 
 \section{1 Business Understanding}\label{business-understanding}
 
@@ -125,23 +125,17 @@ standards of the course.
 The objective of the data analysis presented in this report is to
 explore learner retention, engagement, and assessment data from the
 Cyber Security MOOC dataset over its seven iterations. The aim is to
-answer the following two business questions:
+answer the following business question:
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  How have learner interest (volume) and retention rates evolved across
-  the seven iterations of the course?
-\item
-  What are the primary factors driving the observed changes in
-  completion rate trends: learner characteristics or course structure?
-\end{enumerate}
+\begin{quote}
+\textbf{``How have enrollment and retention trends changed over seven
+course iterations, and are these changes driven by external factors or
+internal factors?''}
+\end{quote}
 
-Additionally, this report will discuss the methodology employed in this
-analysis, utilizing two cycles of the CRISP-DM framework. Additionally,
-it will address the challenges encountered during the data analysis
-process and suggest potential improvements for future work.
+This report will utilize two cycles of the CRISP-DM framework (Chapman
+et al., 2000). Additionally, it will address challenges encountered
+during data analysis and offer recommendations for future work.
 
 \subsection{1.3 Business Success
 Criteria}\label{business-success-criteria}
@@ -152,8 +146,8 @@ course runs, explicitly identifying the magnitude of any structural
 breaks in performance. Beyond trend identification, the project aims to
 conclusively diagnose the root cause of these shifts by systematically
 testing competing hypotheses to determine whether they are driven by
-exogenous factors (such as learner demographics and geolocation) or
-endogenous changes in course structure and assessment rigor.
+external factors (such as learner demographics and geolocation) or
+internal changes in course structure and pass requirements.
 
 \section{2 Data Understanding}\label{data-understanding}
 
@@ -173,8 +167,8 @@ through 7):
   education level, and country) by learner.
 \item
   \texttt{cyber-security-{[}run{]}\_step-activity.csv} - This file
-  consists of granular engagement logs recording the timestamps when
-  learners visited and completed specific course steps.
+  consists of engagement logs recording the timestamps when learners
+  visited and completed specific course steps.
 \item
   \texttt{cyber-security-{[}run{]}\_question-response.csv} - This file
   consists of assessment performance data, detailing learner responses
@@ -285,7 +279,7 @@ presented in \textbf{Table 2}.
 
 \begin{longtable}[]{@{}llllllll@{}}
 \caption{Data Availability Matrix across Course Runs (CS). Legend:
-{[}p{]} Present, {[}e{]} Empty/Header Only, {[}-{]}
+{[}p{]} Present, {[}e{]} Empty/Header Only, and {[}-{]}
 Missing.}\tabularnewline
 \toprule\noalign{}
 Dataset / File & CS 1 & CS 2 & CS 3 & CS 4 & CS 5 & CS 6 & CS 7 \\
@@ -363,7 +357,8 @@ variables in the final dataset are shown in the following list:
   \item
     \texttt{learner\_id}: A unique identifier for each participant.
   \item
-    \texttt{course\_id}: Specific course run identifier (CS1 -- CS7).
+    \texttt{course\_id}: Specific course run identifier (\texttt{CS1} --
+    \texttt{CS7}).
   \item
     \texttt{enrolled\_at}: Course registration timestamp.
   \item
@@ -372,8 +367,7 @@ variables in the final dataset are shown in the following list:
     \texttt{detected\_country}: The ISO code representing the learner's
     detected location.
   \item
-    \texttt{gender}: The self-reported gender of the learner
-    (male/female).
+    \texttt{gender}: The gender of the learner.
   \item
     \texttt{age\_range}: Categorical variable representing the learner's
     age group.
@@ -386,9 +380,10 @@ variables in the final dataset are shown in the following list:
     \texttt{employment\_area}: The specific industry or sector of the
     learner's employment.
   \item
-    \texttt{is\_completer}: A boolean indicator (True/False) denoting if
-    the learner completed the course. It was generated from the
-    \texttt{fully\_participated\_at} column.
+    \texttt{is\_completer}: A boolean indicator
+    (\texttt{TRUE}/\texttt{FALSE}) denoting if the learner completed the
+    course. It was generated from the \texttt{fully\_participated\_at}
+    column.
   \end{itemize}
 \item
   Step activity variables:
@@ -437,11 +432,11 @@ The first step of data integration was to aggregate data from seven
 separate source files (CSV). An iterative loop was employed to load the
 enrollment, step activity, and question response logs for each run.
 During this process, a unique identifier (\texttt{course\_id}) ranging
-from CS1 to CS7 was appended to each record to identify the specific
-course run. These individual datasets were then vertically concatenated
-to create three master dataframes: \texttt{df\_enrolments\_master},
-\texttt{df\_step\_activity\_master}, and
-\texttt{df\_question\_response\_master}.
+from \texttt{CS1} to \texttt{CS7} was appended to each record to
+identify the specific course run. These individual datasets were then
+vertically concatenated to create three master dataframes:
+\texttt{df\_enrolments\_master}, \texttt{df\_step\_activity\_master},
+and \texttt{df\_question\_response\_master}.
 
 \subsubsection{3.2.2 Data Cleaning}\label{data-cleaning}
 
@@ -449,13 +444,13 @@ The data cleaning process focused on ensuring consistency and handling
 missing information in the enrollment records. The \texttt{enrolled\_at}
 and \texttt{fully\_participated\_at} variables were converted into
 standard date-time objects to facilitate temporal analysis. To address
-incomplete demographic data, missing values (NA) in categorical
+incomplete demographic data, missing values (\texttt{NA}) in categorical
 variables (\texttt{gender}, \texttt{age\_range},
 \texttt{highest\_education\_level}, \texttt{employment\_status}, and
-\texttt{employment\_area}) were imputed with the label ``Unknown''
+\texttt{employment\_area}) were imputed with the label \texttt{Unknown}
 rather than being dropped. Additionally, inconsistencies in the
-\texttt{detected\_country} field (such as nulls or placeholder dashes
-``--'') were standardized to ``Unknown''.
+\texttt{detected\_country} field (such as \texttt{NULL}s or placeholder
+dashes ``\texttt{-\/-}'') were standardized to \texttt{Unknown}.
 
 \subsubsection{3.2.3 Feature Engineering}\label{feature-engineering}
 
@@ -463,6 +458,7 @@ New variables, as outlined in Section 3.1 (Data Selection), were derived
 from the raw logs to quantify learner behavior and performance:
 
 \begin{itemize}
+\tightlist
 \item
   Completion status: A boolean variable, \texttt{is\_completer}, was
   generated based on the existence of a timestamp in the
@@ -476,10 +472,11 @@ from the raw logs to quantify learner behavior and performance:
   trends over time.
 \item
   Quiz performance: The raw question response data contained
-  inconsistent indicators for correct answers (e.g., ``True'', ``true'',
-  and boolean TRUE). These were standardized to a single boolean format.
-  A \texttt{quiz\_pass\_rate} feature was then calculated by averaging
-  the correctness of all attempts made by a learner.
+  inconsistent indicators for correct answers (e.g., \texttt{True},
+  \texttt{true}, and boolean \texttt{TRUE}). These were standardized to
+  a single boolean format. A \texttt{quiz\_pass\_rate} feature was then
+  calculated by averaging the correctness of all attempts made by a
+  learner.
 \end{itemize}
 
 \subsubsection{3.2.4 Data Integration}\label{data-integration}
@@ -491,9 +488,10 @@ left-join was utilized, using \texttt{learner\_id} and
 serving as the base table. This ensured that all enrolled learners were
 retained in the analysis, regardless of their activity level.
 Consequently, learners with no records in the step activity or quiz
-tables were assigned a value of 0 for step counts and specific metric
-fields to accurately reflect their lack of participation. Finally,
-\texttt{df\_enrolments\_master}, \texttt{df\_step\_activity\_master},
+tables were assigned a value of \texttt{0} for step counts and specific
+metric fields to accurately reflect their lack of participation.
+Finally, \texttt{df\_enrolments\_master},
+\texttt{df\_step\_activity\_master},
 \texttt{df\_question\_response\_master}, and the final dataset
 (\texttt{df\_final}) were cached locally to optimize the workflow,
 prevent redundant reprocessing, and ensure the reproducibility of the
@@ -501,15 +499,189 @@ analysis.
 
 \section{4 Modeling}\label{modeling}
 
-\subsection{4.1 Cycle 1: Trend Analysis of Learner
-Retention}\label{cycle-1-trend-analysis-of-learner-retention}
+In the initial modeling, we analyzed the distribution of the target
+variable (\texttt{is\_completer}) across all seven course runs to
+understand the baseline learner behavior. As shown in \textbf{Figure 1},
+\texttt{CS1} was the largest (14,394 learners). Subsequent runs
+(\texttt{CS2}--\texttt{CS7}) show a stabilized intake volume, averaging
+between 2,000--6,000 learners per run. To assess performance quality, we
+normalized the counts into ``Completion Rates'' (Percentage of learners
+who successfully finished). \textbf{Figure 2} reveals an anomaly, the
+baseline (\texttt{CS1}) achieved a completion rate of 12.53\%. In
+contrast, performance dropped immediately in \texttt{CS2} to 0.51\% and
+remained low at \textless4.20\% across all subsequent runs.
 
-\subsection{4.2 Cycle 2: Hypothesis Testing for Completion Rate
-Decline}\label{cycle-2-hypothesis-testing-for-completion-rate-decline}
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{Reports_files/figure-latex/stacked_bar_chart-1.pdf}}
+\caption{Stacked Bar Chart of Completers vs Non-Completers by Course
+Run.}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{Reports_files/figure-latex/bar_chart2-1.pdf}}
+\caption{Bar Chart of Completion Rate for each Course Run.}
+\end{figure}
 
 \section{5 Evaluation}\label{evaluation}
 
+The evaluation of the first CRISP-DM cycle focused on the Completion
+Rate, defined as the percentage of enrolled learners who successfully
+completed the course. \texttt{CS1} stands out with a completion rate of
+12.53\%, the highest among all runs. This likely reflects the initial
+enthusiasm for the newly launched course. There is a sharp decline in
+performance following the first run. \texttt{CS2} dropped to a 0.51\%
+completion rate, and \texttt{CS3} remained low at 1.67\%. While there
+was a minor recovery in \texttt{CS4} (4.16\%), the rates dropped again
+in \texttt{CS5} (0.62\%) and \texttt{CS6} (0.98\%) before a slight
+increase in \texttt{CS7} (1.84\%). This analysis shows that the dataset
+can be used to answer the research question. However, it does not show
+the changes caused by learner characteristics or course structure.
+
+\section{CRISP-DM Cycle 2}\label{crisp-dm-cycle-2}
+
+\section{1 Business Understanding}\label{business-understanding-1}
+
+After completing the initial CRISP-DM cycle, the business understanding
+remains the same. This analysis aims to evaluate how enrollment and
+retention trends evolved over seven MOOC iterations by determining
+whether shifts were caused by external or internal factors.
+
+\section{2 Data Understanding}\label{data-understanding-1}
+
+The initial CRISP-DM cycle confirmed that the data is of high quality
+and suitable for addressing the original research question. As a result,
+no additional exploratory data analysis is necessary, and the CRISP-DM
+process can continue.
+
+\section{3 Data Preparation}\label{data-preparation-1}
+
+The data preparation steps from the first CRISP-DM cycle remain
+applicable for this second cycle. The previously processed dataset
+(\texttt{df\_final}) will be reused for modeling without any further
+modifications.
+
+\section{4 Modeling}\label{modeling-1}
+
+\subsection{4.1 External Factors}\label{external-factors}
+
+\subsubsection{4.1.1 Geolocation Analysis}\label{geolocation-analysis}
+
+We started by testing whether the learner base had changed in important
+ways, such as including more people from non-English speaking countries
+or those with less technology experience. To check for changes in
+location, we looked at the share of learners from the top 20 countries
+in each run.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{Reports_files/figure-latex/geolocation_analysis-1.pdf}}
+\caption{Geolocation Analysis of Top 20 Countries by Course Run.}
+\end{figure}
+
+\subsubsection{4.1.2 Demographic Analysis}\label{demographic-analysis}
+
+We subsequently attempted to profile learners by age, gender, highest
+education level, and employment area. However, a data quality assessment
+revealed a critical barrier. \textbf{Figure 5} illustrates that
+approximately 89\% of demographic records are classified as ``Unknown''.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{Reports_files/figure-latex/demographic_analysis-1.pdf}}
+\caption{Demographic Distribution of (a) Gender, (b) Age Range, (c)
+Highest Education Level, and (d) Employment Area.}
+\end{figure}
+
+\subsection{4.2 Internal Factors}\label{internal-factors}
+
+We shifted to analyzing learner's behavior to detect changes in the
+course's ``Pass Criteria''. We analyzed the distribution of average
+steps completed for successful learners (completers). A line chart was
+used to visualize trends across the three weeks of the course for each
+run. Furthermore, we examined the academic standard required to pass by
+analyzing the quiz pass rate. A box plot was used to provide better
+insight into the distribution of quiz performance among completers
+across all runs.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{Reports_files/figure-latex/line_chart_steps_completed-1.pdf}}
+\caption{Line Chart of Average Steps Completed by Completers across the
+Three Weeks.}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{Reports_files/figure-latex/box_plot_quiz_pass_rate-1.pdf}}
+\caption{Box Plot of Quiz Pass Rate by Completers across Course Runs.}
+\end{figure}
+
+\section{5 Evaluation}\label{evaluation-1}
+
+As shown in \textbf{Figure 3}, the composition of the learner base has
+remained remarkably stable. The United Kingdom (UK), India, and United
+States (USA) consistently dominate the cohort across all seven runs. The
+UK and USA are known as English speaking countries. India is known as a
+country with 93 percent of students and 83 percent of employees actively
+engaging with the technology (Deloitte, 2024). There is no evidence of
+non-English speaking countries or a less experienced demographic profile
+that could explain the six-fold drop in retention. \textbf{Figure 4}
+illustrates that approximately 89\% of demographic data are classified
+as ``Unknown.'' Because so much data is missing, it is not possible to
+create reliable demographic profiles. Therefore, we reject the external
+factor hypothesis based on insufficient evidence and the observed
+stability of geolocation data.
+
+\textbf{Figure 5} illustrates the average number of steps completed per
+learner across the three-week duration of the course for all seven runs.
+Learners in \texttt{CS1} and \texttt{CS2} have similar pattern, started
+with lower average activity in Week 1 (\textasciitilde4 steps), rised to
+peak activity in Week 2 (reaching \textasciitilde6 to \textasciitilde7
+steps), and then dropped in Week 3. However, the subsequent runs
+(\texttt{CS3}, \texttt{CS4}, \texttt{CS5}, \texttt{CS6}, \texttt{CS7})
+display a consistent downward trend from the very beginning. This points
+to a potential issue with course structure, perhaps the Week 3 content
+is too difficult or learners simply lose motivation near the end.
+\textbf{Figure 6} reveals a policy change. In Run 1, the lower whisker
+extends to 0.0, confirming that learners could pass simply by
+participating, regardless of correctness. In Runs 2 to 7, a new rule is
+introduced. Learners need to get a minimum score of about 0.25 to pass,
+as shown by the red dotted line. This change helps make sure only active
+participants pass.
+
 \section{6 Deployment}\label{deployment}
+
+We will compile the insights from this analysis into a report. The
+stakeholders for this analysis (FutureLearn and Newcastle University)
+will now be able to use the insights from this CRISP-DM process to
+adjust their course structures and pass requirements.
+
+\section{7 Conclusion and
+Recommendation}\label{conclusion-and-recommendation}
+
+This exploratory analysis used the CRISP-DM methodology to investigate
+the decline in retention rates in the Cyber Security MOOC. The analysis
+shows that the drop in retention rates is due to stricter course
+requirements (internal factor) and that the research question was
+successfully answered. These include a rule for minimum quiz scores,
+which were not required during the pilot run. Finally, to align data
+reporting with the reality of the course structure, we propose the
+following recommendations for FutureLearn and Newcastle University:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  To eliminate 89\% of unknown data, future runs could make key
+  demographic fields (such as age, gender, and education) mandatory upon
+  enrolment. This is essential to unlock the potential for predictive
+  modeling.
+\item
+  The weekly engagement chart shows that participation drops in the
+  \texttt{CS3} to \texttt{CS7} runs, with the lowest point in week 3.
+  Course designers could review the workload in weeks two and three.
+\end{enumerate}
 
 \section{References}\label{references}
 
@@ -517,5 +689,13 @@ Alamri, A., Alshehri, M., Cristea, A., Pereira, F., Oliveira, E., Shi,
 L., \ldots{} \& Stewart, C. (2019). Predicting moocs dropout using only
 two easily obtainable features from the first week's activities.,
 163-173. \url{https://doi.org/10.1007/978-3-030-22244-4_20}
+
+Chapman, C., Clinton, J., Kerber, R., Khabaza, T, Reinartz, T.,
+Sharpless, J., \& Wirth, R. (2000). CRISP-DM 1.0: Step-by-step data
+mining guide.
+
+Deloitte. (2024, May 13). Generative AI in Asia Pacific: Young employees
+lead as employers play catch‑up. Deloitte Insights.
+\url{https://www.deloitte.com/us/en/insights/topics/emerging-technologies/generative-ai-adoption-asia-pacific-region.html}
 
 \end{document}
