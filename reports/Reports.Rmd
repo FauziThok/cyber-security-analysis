@@ -1,6 +1,6 @@
 ---
 title: "Diagnosing the Collapse of Completion Rates in the Cyber Security MOOC"
-author: "Fauzi ."
+author: "Fauzi . (250286733)"
 date: "`r format(Sys.time(), '%B %d, %Y')`"
 output: 
   pdf_document:
@@ -17,7 +17,7 @@ output:
     code_folding: hide
     df_print: paged
 abstract: |
-  This report investigates a significant drop in learner retention rates observed between the first run and subsequent runs of the MOOC "Cyber Security: Safety at Home, Online, in Life". Utilizing the CRISP-DM methodology, the investigation was conducted in two cycles. Cycle 1 identified a critical performance anomaly, the learner completion rate dropped from 12.53% in the pilot run to 0.51% in subsequent runs. Cycle 2 diagnosed the root cause of this decline. By analyzing enrolment and activity data from seven course runs, we determined that the decline was not caused by demographic shifts (as 89% of demographic data is missing). Instead, behavioral analysis reveals a structural change: the criteria for "Full Participation" became significantly stricter in later runs.
+  This report investigates a significant drop in learner retention rates observed between the first run and subsequent runs of the MOOC "Cyber Security: Safety at Home, Online, in Life". Utilizing the CRISP-DM methodology, the investigation was conducted in two cycles. Cycle 1 identified a critical performance anomaly, the learner completion rate dropped from 12.53% in the pilot run to 0.51% in subsequent runs. Cycle 2 diagnosed the root cause of this decline. By analyzing enrolment and activity data from seven course runs, we determined that the decline was not caused by demographic shifts (as 89% of demographic data is missing). Instead, behavioral analysis reveals a structural change, the criteria for "Full Participation" became stricter in later runs.
 header-includes:
   \renewcommand{\abstractname}{Executive Summary}
 ---
@@ -49,13 +49,13 @@ The course aimed to explore practical cyber security, including online personal 
 
 The objective of the data analysis presented in this report is to explore learner retention, engagement, and assessment data from the Cyber Security MOOC dataset over its seven iterations. The aim is to answer the following business question:
 
-> **"How have enrollment and retention trends changed over seven course iterations, and are these changes driven by learner characteristics or course structure?"**
+> **"How have enrollment and retention trends changed over seven course iterations, and are these changes driven by external factors or internal factors?"**
 
-Additionally, this report will discuss the methodology employed in this analysis, utilizing two cycles of the CRISP-DM framework. Additionally, it will address the challenges encountered during the data analysis process and suggest potential improvements for future work.
+This report will utilize two cycles of the CRISP-DM framework (Chapman et al., 2000). Additionally, it will address challenges encountered during data analysis and offer recommendations for future work.
 
 ## 1.3 Business Success Criteria
 
-The success of this analysis would be measured by its ability to quantify the evolution of learner retention rates across the seven course runs, explicitly identifying the magnitude of any structural breaks in performance. Beyond trend identification, the project aims to conclusively diagnose the root cause of these shifts by systematically testing competing hypotheses to determine whether they are driven by external factors (such as learner demographics and geolocation) or internal changes in course structure and assessment rigor.
+The success of this analysis would be measured by its ability to quantify the evolution of learner retention rates across the seven course runs, explicitly identifying the magnitude of any structural breaks in performance. Beyond trend identification, the project aims to conclusively diagnose the root cause of these shifts by systematically testing competing hypotheses to determine whether they are driven by external factors (such as learner demographics and geolocation) or internal changes in course structure and pass requirements.
 
 
 # 2 Data Understanding 
@@ -65,7 +65,7 @@ The success of this analysis would be measured by its ability to quantify the ev
 The raw data consists of relational CSV files linked by a unique `learner_id`. Detailed descriptions of each file are provided below (where `[run]` represents the course iteration 1 through 7):
 
 - `cyber-security-[run]_enrolments.csv` - This file consists of learner profile data, including enrolment timestamps, completion status, and demographic attributes (such as gender, age range, education level, and country) by learner.
-- `cyber-security-[run]_step-activity.csv` - This file consists of granular engagement logs recording the timestamps when learners visited and completed specific course steps.
+- `cyber-security-[run]_step-activity.csv` - This file consists of engagement logs recording the timestamps when learners visited and completed specific course steps.
 - `cyber-security-[run]_question-response.csv` - This file consists of assessment performance data, detailing learner responses to specific quiz questions and the correctness of those answers.
 - `cyber-security-[run]_team-member.csv` - This file lists the instructional team and facilitators managing the course.
 - `cyber-security-[run]_video-stats.csv` - This file consists of aggregate video consumption metrics, such as total views, and seconds watched per video step.
@@ -147,7 +147,7 @@ The analysis utilized a dataset aggregated from seven distinct runs of the Cyber
     - `enrolled_at`: Course registration timestamp.
     - `fully_participated_at`: Timestamp of full participation.
     - `detected_country`: The ISO code representing the learner's detected location.
-    - `gender`: The self-reported gender of the learner (`male`/`female`).
+    - `gender`: The gender of the learner.
     - `age_range`: Categorical variable representing the learner's age group.
     - `highest_education_level`: The highest academic qualification reported by the learner.
     - `employment_status`: The learner's current work status.
@@ -189,7 +189,7 @@ The final stage of data processing involved merging the processed components int
 
 # 4 Modeling
 
-In the initial modeling, we analyzed the distribution of the target variable (`is_completer`) across all seven course runs to understand the baseline learner behavior. As shown in Figure 1, `CS1` was the largest (14,394 learners). Subsequent runs (`CS2`–`CS7`) show a stabilized intake volume, averaging between 2,000–6,000 learners per run. To assess performance quality, we normalized the counts into "Completion Rates" (Percentage of learners who successfully finished). Figure 2 reveals an anomaly, the baseline (`CS1`) achieved a completion rate of 12.53%. In contrast, performance dropped immediately in `CS2` to 0.51% and remained low at <4.20% across all subsequent runs.
+In the initial modeling, we analyzed the distribution of the target variable (`is_completer`) across all seven course runs to understand the baseline learner behavior. As shown in **Figure 1**, `CS1` was the largest (14,394 learners). Subsequent runs (`CS2`–`CS7`) show a stabilized intake volume, averaging between 2,000–6,000 learners per run. To assess performance quality, we normalized the counts into "Completion Rates" (Percentage of learners who successfully finished). **Figure 2** reveals an anomaly, the baseline (`CS1`) achieved a completion rate of 12.53%. In contrast, performance dropped immediately in `CS2` to 0.51% and remained low at <4.20% across all subsequent runs.
 
 
 ```{r stacked_bar_chart, echo=FALSE, message=FALSE, fig.cap="Stacked Bar Chart of Completers vs Non-Completers by Course Run.", fig.width=5.5, fig.height=4}
@@ -209,6 +209,7 @@ df_stacked$Status = factor(df_stacked$Status,
                            levels = c("n_completers", "n_non_completers"), 
                            labels = c("Completer", "Non-Completer"))
 
+# Plot Stacked Bar Chart
 p1_grouped_completers = ggplot(df_stacked, aes(x = course_id, y = Count, fill = Status)) +
   geom_bar(stat = "identity", position = "dodge", width = 0.7) + 
   # add count labels
@@ -245,6 +246,7 @@ grouped_course_id = group_by(df_final, course_id)
 completion_rates = summarise(grouped_course_id, 
                             rate = mean(is_completer))        
 
+# Plot Bar Chart
 p2_completion_rates = ggplot(completion_rates, aes(x = course_id, y = rate, fill = course_id)) +
   geom_bar(stat = "identity", linewidth = 0.5) +
   geom_text(aes(label = scales::percent(rate, accuracy = 0.01)), vjust = -0.5, size = 3, color = "black") +
@@ -268,13 +270,13 @@ ggsave("graphs/p2-completion-rates.png", plot = p2_completion_rates, width = 6, 
 
 # 5 Evaluation
 
-The evaluation of the course's historical performance focused on the Completion Rate, defined as the percentage of enrolled learners who successfully completed the course. `CS1` stands out with a completion rate of 12.53%, the highest among all runs. This likely reflects the initial enthusiasm for the newly launched course. There is a sharp decline in performance following the first run. `CS2` dropped to a 0.51% completion rate, and `CS3` remained low at 1.67%. While there was a minor recovery in `CS4` (4.16%), the rates dropped again in `CS5` (0.62%) and `CS6` (0.98%) before a slight increase in `CS7` (1.84%). This analysis shows that the dataset can be used to answer the research question. However, it does not show the changes caused by learner characteristics or course structure.
+The evaluation of the first CRISP-DM cycle focused on the Completion Rate, defined as the percentage of enrolled learners who successfully completed the course. `CS1` stands out with a completion rate of 12.53%, the highest among all runs. This likely reflects the initial enthusiasm for the newly launched course. There is a sharp decline in performance following the first run. `CS2` dropped to a 0.51% completion rate, and `CS3` remained low at 1.67%. While there was a minor recovery in `CS4` (4.16%), the rates dropped again in `CS5` (0.62%) and `CS6` (0.98%) before a slight increase in `CS7` (1.84%). This analysis shows that the dataset can be used to answer the research question. However, it does not show the changes caused by learner characteristics or course structure.
 
 # CRISP-DM Cycle 2
 
 # 1 Business Understanding
 
-After completing the initial CRISP-DM cycle, the business understanding remains the same. This analysis aims to evaluate how enrollment and retention trends evolved over seven MOOC iterations by determining whether shifts were caused by learner demographics or course structure.
+After completing the initial CRISP-DM cycle, the business understanding remains the same. This analysis aims to evaluate how enrollment and retention trends evolved over seven MOOC iterations by determining whether shifts were caused by external or internal factors.
 
 # 2 Data Understanding
 
@@ -290,11 +292,11 @@ The data preparation steps from the first CRISP-DM cycle remain applicable for t
 
 ### 4.1.1 Geolocation Analysis
 
-We first tested the hypothesis that the learner base had fundamentally changed—for instance, shifting towards non-English speaking countries or a less experienced demographic profile. To detect geographical shifts, we analyzed the proportion of learners from the top 20 participating countries across all runs. 
+We started by testing whether the learner base had changed in important ways, such as including more people from non-English speaking countries or those with less technology experience. To check for changes in location, we looked at the share of learners from the top 20 countries in each run.
 
 ```{r geolocation_analysis, echo=FALSE, message=FALSE, fig.cap="Geolocation Analysis of Top 20 Countries by Course Run.", fig.width=7, fig.height=4}
 
-#PLOT3: Top 20 Countries Bar Chart
+# PLOT3: Top 20 Countries Bar Chart
 
 # Drop Unknown Country
 df_known_country <- filter(df_final, detected_country != "Unknown")
@@ -326,7 +328,7 @@ country_stats_top <- mutate(country_stats_top,
                             )
 )
 
-p8_country_dist <- ggplot(country_stats_top, aes(x = reorder(country_label, count), y = count, fill = reorder(country_label, count))) +
+p3_country_dist <- ggplot(country_stats_top, aes(x = reorder(country_label, count), y = count, fill = reorder(country_label, count))) +
   geom_bar(stat = "identity", width = 0.7,) +
   scale_fill_manual(values = c("#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#ABDDA4","#2B83BA"))+
   geom_text(aes(label = count), hjust = -0.5, size = 2) +
@@ -347,14 +349,14 @@ p8_country_dist <- ggplot(country_stats_top, aes(x = reorder(country_label, coun
         legend.position="none") +
   coord_flip()
 
-print(p8_country_dist)
-ggsave("graphs/p8_country_distribution_top20.png", plot = p8_country_dist, width = 8, height = 4)
+print(p3_country_dist)
+ggsave("graphs/p3_country_distribution_top20.png", plot = p3_country_dist, width = 8, height = 4)
 
 ```
 
 ### 4.1.2 Demographic Analysis
 
-We subsequently attempted to profile learners by Age, Gender, and Education. However, a data quality assessment revealed a critical barrier. Figure 5 illustrates that approximately 89% of demographic records are classified as "Unknown".
+We subsequently attempted to profile learners by age, gender, highest education level, and employment area. However, a data quality assessment revealed a critical barrier. **Figure 5** illustrates that approximately 89% of demographic records are classified as "Unknown".
 
 ```{r demographic_analysis, echo=FALSE, message=FALSE, fig.cap="Demographic Distribution of (a) Gender, (b) Age Range, (c) Highest Education Level, and (d) Employment Area.", fig.width=8, fig.height=5}
 
@@ -506,7 +508,7 @@ p6_edu_distribution <- ggplot(edu_stats, aes(x = highest_education_level, y = co
 
 #===============================================================================
 
-#PLOT 7: Employment Area Distribution
+# PLOT 7: Employment Area Distribution
 
 # Calculate Unknown for subtitle
 unknown_count_area <- sum(df_final$employment_area == "Unknown")
@@ -554,27 +556,27 @@ p7_area_distribution <- ggplot(area_stats_top, aes(x = reorder(employment_area_l
   coord_flip()
 
 #===============================================================================
-
-p_demo_join = ggarrange(p4_gender_distribution, p5_age_range, p6_edu_distribution, p7_area_distribution, widths = c(4, 6),
+# Combine Plots
+p4_demo_join = ggarrange(p4_gender_distribution, p5_age_range, p6_edu_distribution, p7_area_distribution, widths = c(4, 6),
                         labels = c("a", "b", "c", "d"),
                         ncol = 2, nrow = 2)
 
-print(p_demo_join)
-ggsave("graphs/p_demo_join.png", plot = p_demo_join, width = 8, height = 8)
+print(p4_demo_join)
+ggsave("graphs/p4_demo_join.png", plot = p4_demo_join, width = 8, height = 8)
 
 ```
 
 ## 4.2 Internal Factors
 
-We shifted to analyzing learner's behavior to detect changes in the course's "Pass Criteria". We analyzed the distribution of Total Steps Completed exclusively for successful learners (Completers). A line chart was used to visualize trends across the three weeks of the course for each run. Furthermore, we examined the academic standard required to pass by analyzing the Quiz Pass Rate. A box plot was used to provide better insight into the distribution of quiz performance among completers across all runs.
+We shifted to analyzing learner's behavior to detect changes in the course's "Pass Criteria". We analyzed the distribution of average steps completed for successful learners (completers). A line chart was used to visualize trends across the three weeks of the course for each run. Furthermore, we examined the academic standard required to pass by analyzing the quiz pass rate. A box plot was used to provide better insight into the distribution of quiz performance among completers across all runs.
 
-```{r line_chart_steps_completed, echo=FALSE, message=FALSE, fig.cap="Line Chart of Average Steps Completed by Completers across Course Runs.", fig.width=5.5, fig.height=4}
-# PLOT 8: Line Chart of Average Steps Completed by Completers across Course Runs
+```{r line_chart_steps_completed, echo=FALSE, message=FALSE, fig.cap="Line Chart of Average Steps Completed by Completers across the Three Weeks.", fig.width=5.5, fig.height=4}
+# PLOT 5: Line Chart of Average Steps Completed by Completers across the Three Weeks
 
-# Langkah A: Grouping
+# Group data
 grouped_df <- group_by(df_final, course_id)
 
-# Langkah B: Summarise (Hitung Rata-rata per Minggu)
+# Summarise
 summary_df <- summarise(grouped_df,
                         Week_1 = mean(week1_steps, na.rm = TRUE),
                         Week_2 = mean(week2_steps, na.rm = TRUE),
@@ -582,34 +584,26 @@ summary_df <- summarise(grouped_df,
                         .groups = "drop"
 )
 
-# Langkah C: Pivot Longer (Ubah jadi memanjang ke bawah)
+# Pivot Longer
 plot_data_long <- pivot_longer(summary_df,
                                cols = starts_with("Week_"), 
                                names_to = "Week_Label", 
                                values_to = "Avg_Steps"
 )
 
-# Langkah D: Mutate (Bikin kolom angka 1, 2, 3 untuk sumbu X)
+# Mutate
 plot_data_weekly <- mutate(plot_data_long,
                            Week_Num = as.numeric(str_replace(Week_Label, "Week_", ""))
 )
 
 
-# --- 2. BUAT LINE CHART ---
-
-p_weekly_trend <- ggplot(plot_data_weekly, aes(x = Week_Num, y = Avg_Steps, color = course_id, group = course_id)) +
-  
-  # Garis dan Titik
+# Plot Line Chart
+p5_weekly_trend <- ggplot(plot_data_weekly, aes(x = Week_Num, y = Avg_Steps, color = course_id, group = course_id)) +
   geom_line(size = 1) +
   geom_point(size = 3) +
-  
-  # Skala Sumbu X
   scale_x_continuous(breaks = c(1, 2, 3), labels = c("Week 1", "Week 2", "Week 3")) +
-  
-  # Warna (Pakai Turbo biar kontras beda tiap garisnya)
   scale_color_manual(values = c("#f94144", "#f3722c", "#f8961e", "#f9c74f", "#90be6d", "#43aa8b", "#577590")) +
-   
-  # Label
+
   labs(
     title = "Weekly Engagement Trend",
     subtitle = "Average steps completed per learner (Weeks 1-3)",
@@ -627,29 +621,28 @@ p_weekly_trend <- ggplot(plot_data_weekly, aes(x = Week_Num, y = Avg_Steps, colo
         axis.title.y = element_text(size = 10)
         )
 
-# Simpan & Tampilkan
-ggsave("graphs/p_weekly_trend.png", plot = p_weekly_trend, width = 8, height = 5)
-print(p_weekly_trend)
+print(p5_weekly_trend)
+ggsave("graphs/p5_weekly_trend.png", plot = p5_weekly_trend, width = 8, height = 5)
 
 ```
 
 ```{r box_plot_quiz_pass_rate, echo=FALSE, message=FALSE, fig.cap="Box Plot of Quiz Pass Rate by Completers across Course Runs.", fig.width=5.5, fig.height=4}
 
-# --- PLOT 3B: CYCLE 3 (Param 2 - Quiz Rigor) ---
+# PLOT 6: Box Plot of Quiz Pass Rate by Completers across Course Runs
 
+# Filter Completers
 df_completers <- filter(df_final, is_completer == TRUE)
 df_completers_quiz <- filter(df_completers, !is.na(quiz_pass_rate))
-#get minimum quiz pass rate across all course runs
 df_completers_2_7 <- filter(df_completers_quiz, course_id != "CS1")
 min_quiz2_7_pass_rate <- min(df_completers_2_7$quiz_pass_rate)
-#min_quiz2_7_pass_rate
 
-p3b_quiz <- ggplot(df_completers_quiz, aes(x = course_id, y = quiz_pass_rate, fill = course_id)) +
+
+# Plot Box Plot
+p6_quiz <- ggplot(df_completers_quiz, aes(x = course_id, y = quiz_pass_rate, fill = course_id)) +
   geom_boxplot(coef = Inf, width = 0.7) + # coef=Inf for Min-Max whiskers
   scale_fill_manual(values = c("#f94144", "#f3722c", "#f8961e", "#f9c74f", "#90be6d", "#43aa8b", "#577590")) +
   geom_hline(yintercept = round(min_quiz2_7_pass_rate, 3), linetype = "dotted", color = "red", size = 1) +
-  labs(title = "Cycle 3 (Param 2): Assessment Rigor (Full Range)", 
-       subtitle = "Run 1 allowed score 0.0; Later runs enforce minimum threshold",
+  labs(title = "Quiz Pass Rate Distribution", 
        x = "Course Run", y = "Avg Quiz Score (0-1)") +
   theme_classic() +
   theme(plot.title = element_text(hjust = 0.5, size = 12, face = "bold"), 
@@ -659,25 +652,33 @@ p3b_quiz <- ggplot(df_completers_quiz, aes(x = course_id, y = quiz_pass_rate, fi
         axis.title.x = element_text(size = 10),
         axis.title.y = element_text(size = 10),
         legend.position="none")
-print(p3b_quiz)
-ggsave("graphs/p3b_quiz.png", plot = p3b_quiz, width = 8, height = 5)
+print(p6_quiz)
+ggsave("graphs/p6_quiz.png", plot = p6_quiz, width = 8, height = 5)
 
 ```
 
 # 5 Evaluation
 
-As shown in Figure 3, the composition of the learner base has remained remarkably stable. The United Kingdom (UK), India, and United States (USA) consistently dominate the cohort across all seven runs. The UK and USA are known as English speaking countries. India is known as a country with 93 percent of students and 83 percent of employees actively engaging with the technology (Deloitte, 2024). There is no evidence of non-English speaking countries or a less experienced demographic profile that could explain the six-fold drop in retention. Figure 4 illustrates that approximately 89% of demographic data are classified as "Unknown." Because so much data is missing, it is not possible to create reliable demographic profiles. Therefore, we reject the external factor hypothesis based on insufficient evidence and the observed stability of geolocation data.
+As shown in **Figure 3**, the composition of the learner base has remained remarkably stable. The United Kingdom (UK), India, and United States (USA) consistently dominate the cohort across all seven runs. The UK and USA are known as English speaking countries. India is known as a country with 93 percent of students and 83 percent of employees actively engaging with the technology (Deloitte, 2024). There is no evidence of non-English speaking countries or a less experienced demographic profile that could explain the six-fold drop in retention. **Figure 4** illustrates that approximately 89% of demographic data are classified as "Unknown." Because so much data is missing, it is not possible to create reliable demographic profiles. Therefore, we reject the external factor hypothesis based on insufficient evidence and the observed stability of geolocation data.
 
-Figure 5 illustrates the average number of steps completed per learner across the three-week duration of the course for all seven runs. Learners in `CS1` and `CS2` have similar pattern, started with lower average activity in Week 1 (~4 steps), rised to peak activity in Week 2 (reaching ~6 to ~7 steps), and then dropped in Week 3. However, the subsequent runs (`CS3`, `CS4`, `CS5`, `CS6`, `CS7`) display a consistent downward trend from the very beginning. This points to a potential issue with course structure, perhaps the Week 3 content is too difficult, or learners simply lose motivation near the end. Figure 6 reveals a policy change. In Run 1, the lower whisker extends to 0.0, confirming that learners could pass simply by participating, regardless of correctness. In Runs 2–7, a hard "floor" appears (min score > ~0.25). Learners must now achieve a minimum score to pass, filtering out passive participants.
+**Figure 5** illustrates the average number of steps completed per learner across the three-week duration of the course for all seven runs. Learners in `CS1` and `CS2` have similar pattern, started with lower average activity in Week 1 (~4 steps), rised to peak activity in Week 2 (reaching ~6 to ~7 steps), and then dropped in Week 3. However, the subsequent runs (`CS3`, `CS4`, `CS5`, `CS6`, `CS7`) display a consistent downward trend from the very beginning. This points to a potential issue with course structure, perhaps the Week 3 content is too difficult or learners simply lose motivation near the end. **Figure 6** reveals a policy change. In Run 1, the lower whisker extends to 0.0, confirming that learners could pass simply by participating, regardless of correctness. In Runs 2 to 7, a new rule is introduced. Learners need to get a minimum score of about 0.25 to pass, as shown by the red dotted line. This change helps make sure only active participants pass.
 
 # 6 Deployment
 
-The insights derived from this analysis will be compiled into a report. The report will detail the findings regarding the significant drop in completion rates after the first course run, emphasizing the stability of the learner base and the impact of changes in course structure and assessment policies. The analysis code and processed datasets will be archived for future reference and potential reanalysis as new data becomes available.
+We will compile the insights from this analysis into a report. The stakeholders for this analysis (FutureLearn and Newcastle University) will now be able to use the insights from this CRISP-DM process to adjust their course structures and pass requirements.
 
-# 7 Conclusion
+# 7 Conclusion and Recommendation
+
+This exploratory analysis used the CRISP-DM methodology to investigate the decline in retention rates in the Cyber Security MOOC. The analysis shows that the drop in retention rates is due to stricter course requirements (internal factor) and that the research question was successfully answered. These include a rule for minimum quiz scores, which were not required during the pilot run. Finally, to align data reporting with the reality of the course structure, we propose the following recommendations for FutureLearn and Newcastle University:
+
+1. To eliminate 89% of unknown data, future runs could make key demographic fields (such as age, gender, and education) mandatory upon enrolment. This is essential to unlock the potential for predictive modeling.
+
+2. The weekly engagement chart shows that participation drops in the `CS3` to `CS7` runs, with the lowest point in week 3. Course designers could review the workload in weeks two and three.
 
 # References
 
 Alamri, A., Alshehri, M., Cristea, A., Pereira, F., Oliveira, E., Shi, L., … & Stewart, C. (2019). Predicting moocs dropout using only two easily obtainable features from the first week’s activities., 163-173. https://doi.org/10.1007/978-3-030-22244-4_20
+
+Chapman, C., Clinton, J., Kerber, R., Khabaza, T, Reinartz, T., Sharpless, J., & Wirth, R. (2000). CRISP-DM 1.0: Step-by-step data mining guide.
 
 Deloitte. (2024, May 13). Generative AI in Asia Pacific: Young employees lead as employers play catch‑up. Deloitte Insights. https://www.deloitte.com/us/en/insights/topics/emerging-technologies/generative-ai-adoption-asia-pacific-region.html
