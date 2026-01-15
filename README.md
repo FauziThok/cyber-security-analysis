@@ -12,11 +12,9 @@ This project investigates a significant drop in learner retention rates observed
 
 ## Business Question
 
-The primary objective of this analysis is to answer the following questions:
+The primary objective of this analysis is to answer the following question:
 
-1. How have learner interest (volume) and retention rates evolved across the seven iterations of the course?
-
-2. What are the primary factors driving the observed changes in completion rate trends: learner characteristics or course structure?
+**"How have enrollment and retention trends changed over seven course iterations, and are these changes driven by external factors or internal factors?"**
 
 ---
 
